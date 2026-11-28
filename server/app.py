@@ -24,6 +24,9 @@ TOKEN = os.environ.get("AWS_BEARER_TOKEN_BEDROCK", "")
 TOKEN = re.sub(r"^\s*export\s+AWS_BEARER_TOKEN_BEDROCK\s*=\s*", "", TOKEN, flags=re.I)
 TOKEN = TOKEN.strip().strip("\"'").strip()
 
+# Google AI Studio (Gemini) ki free key. Ye ho to AI isi se chalega (AWS ki zaroorat nahi).
+GEMINI_KEY = os.environ.get("GEMINI_API_KEY", "").strip().strip("\"'").strip()
+
 # ek visitor din me kitni baar AI use kar sakta hai (bill control)
 DAILY_LIMIT = int(os.environ.get("DAILY_LIMIT_PER_USER", "60"))
 
@@ -72,6 +75,20 @@ SMART_MODELS = unique([
 ] + FAST_MODELS)
 
 MODELS = {"quick": FAST_MODELS, "default": FAST_MODELS, "complex": SMART_MODELS}
+
+# Gemini models (free tier). Pehla na chale (limit khatam / model band) to agla.
+GEM_FAST = unique([
+    os.environ.get("GEMINI_MODEL"),
+    "gemini-2.5-flash",
+    "gemini-3.5-flash-lite",
+    "gemini-2.5-flash-lite",
+])
+GEM_SMART = unique([
+    os.environ.get("GEMINI_SMART_MODEL"),
+    "gemini-3.6-flash",
+    "gemini-2.5-flash",
+] + GEM_FAST)
+GEM_MODELS = {"quick": GEM_FAST, "default": GEM_FAST, "complex": GEM_SMART}
 last_working = {}  # tier -> model jo pichhli baar chala
 
 # ye error aaye to matlab "ye model yahan nahi chalta", agla try karo
@@ -126,7 +143,8 @@ def home():
 
 @app.get("/health")
 def health():
-    return jsonify(ok=True, ai=bool(TOKEN), region=REGION, images=True, login=bool(MONGODB_URI and SECRET_KEY))
+    return jsonify(ok=True, ai=bool(GEMINI_KEY or TOKEN), provider=("gemini" if GEMINI_KEY else "bedrock" if TOKEN else None),
+                   region=REGION, images=True, login=bool(MONGODB_URI and SECRET_KEY))
 
 
 # ---------- 6. Main AI route ----------
@@ -149,7 +167,7 @@ def to_content(c):
 def ai():
     if request.method == "OPTIONS":
         return "", 204
-    if not TOKEN:
+    if not (GEMINI_KEY or TOKEN):
         return jsonify(error="AI is not set up on the server yet."), 503
 
     ip = (request.headers.get("X-Forwarded-For") or request.remote_addr or "").split(",")[0].strip()
@@ -182,9 +200,31 @@ def ai():
     default_max = 4000 if tier == "complex" else 1500
     max_tokens = min(int(body.get("maxTokens") or default_max), 4000)
 
+    last_error = None
+    # pehle Gemini (free), phir AWS Bedrock (agar key ho)
+    if GEMINI_KEY:
+        gm = GEM_MODELS[tier]
+        key = "g-" + tier
+        start = gm.index(last_working[key]) if last_working.get(key) in gm else 0
+        for model in gm[start:] + gm[:start]:
+            try:
+                text = call_gemini(model, messages, max_tokens)
+                last_working[key] = model
+                return jsonify(text=text, model=model)
+            except ModelUnavailable as e:
+                print(f"gemini {model} unavailable: {e}")
+                last_error = e
+                continue
+            except Exception as e:
+                print(f"gemini {model} error: {e}")
+                last_error = e
+                break
+        if not TOKEN:
+            print("AI error:", last_error)
+            return jsonify(error="AI is busy right now. Please try again."), 502
+
     models = MODELS[tier]
     start = models.index(last_working[tier]) if last_working.get(tier) in models else 0
-    last_error = None
     for model in models[start:]:
         try:
             text = call_bedrock(model, messages, max_tokens)
@@ -203,6 +243,53 @@ def ai():
 
 class ModelUnavailable(Exception):
     pass
+
+
+def call_gemini(model, messages, max_tokens):
+    """Google Gemini API (AI Studio key) ko call karo aur jawab ka text lo."""
+    contents = []
+    for m in messages:
+        parts = []
+        for p in m["content"]:
+            if "text" in p:
+                parts.append({"text": p["text"]})
+            elif "image" in p:
+                im = p["image"]
+                parts.append({"inline_data": {"mime_type": "image/" + im["format"], "data": im["source"]["bytes"]}})
+        if parts:
+            contents.append({"role": "model" if m["role"] == "assistant" else "user", "parts": parts})
+    url = f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent"
+    r = requests.post(
+        url,
+        headers={"x-goog-api-key": GEMINI_KEY, "Content-Type": "application/json"},
+        json={
+            "systemInstruction": {"parts": [{"text": SYSTEM_PROMPT}]},
+            "contents": contents,
+            # thinking models bhi isi limit me sochte hain, isliye thodi zyada jagah
+            "generationConfig": {"maxOutputTokens": min(max_tokens + 3000, 8192), "temperature": 0.5},
+        },
+        timeout=90,
+    )
+    try:
+        data = r.json()
+    except ValueError:
+        data = {}
+    if not r.ok:
+        err = data.get("error") or {}
+        msg = str(err.get("message") or f"HTTP {r.status_code}")
+        # 404 = model nahi mila, 429 = is model ki free limit khatam -> agla model try karo
+        if r.status_code in (404, 429) or (r.status_code == 400 and re.search(r"model|not supported|not found", msg, re.I)):
+            raise ModelUnavailable(f"HTTP {r.status_code}: {msg[:200]}")
+        raise RuntimeError(f"HTTP {r.status_code}: {msg[:200]}")
+    cands = data.get("candidates") or []
+    if not cands:
+        fb = (data.get("promptFeedback") or {}).get("blockReason")
+        raise RuntimeError(f"No answer ({fb or 'empty'})")
+    parts = ((cands[0].get("content") or {}).get("parts")) or []
+    text = "".join(p.get("text", "") for p in parts if not p.get("thought")).strip()
+    if not text:
+        raise RuntimeError(f"No text returned ({cands[0].get('finishReason')})")
+    return text
 
 
 def call_bedrock(model, messages, max_tokens):
