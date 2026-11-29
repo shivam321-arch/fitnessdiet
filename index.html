@@ -630,6 +630,16 @@ body.lp-hero{background:var(--paper)!important;color:#1C211D}html:has(body.lp-he
 .trial-bar .btn{width:auto;flex:0 0 auto}.trial-bar.end{background:var(--warnbg)}
 @media(max-width:560px){.trial-bar{flex-wrap:wrap}.trial-bar .btn{width:100%}}
 .pr-card ul,.pro-list{align-content:start}
+.pr-3{grid-template-columns:repeat(auto-fit,minmax(250px,1fr));max-width:1100px}
+.pr-card.best{box-shadow:0 0 0 2px #C9860F,0 30px 60px -36px rgba(201,134,15,.5)}
+.pr-badge.gold{background:var(--brand)}
+.pr-sub{font-size:14px;color:#7A4A06;background:#FBEBCB;border-radius:10px;padding:8px 10px;margin:-6px 0 16px}
+.pr-foot{max-width:760px;margin-top:18px!important;font-size:13.5px}
+.plan-opts{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:16px}
+.plan-opt{position:relative;text-align:left;font:inherit;color:inherit;background:var(--card2);border:0;border-radius:16px;padding:14px;cursor:pointer;box-shadow:inset 0 0 0 1px var(--line2)}
+.plan-opt.on{box-shadow:inset 0 0 0 2px var(--pri);background:var(--pri2)}
+.plan-opt b{display:block;font-size:22px;font-variant-numeric:tabular-nums}.plan-opt span{display:block;font-size:13px;color:var(--mut)}
+.plan-opt i{position:absolute;top:-9px;right:10px;font-style:normal;font-size:11px;font-weight:700;background:#C9860F;color:#fff;padding:3px 8px;border-radius:999px}
 </style>
 <script>try{const t=localStorage.getItem('fm_theme');if(t)document.documentElement.dataset.theme=JSON.parse(t)}catch(e){}</script>
 </head>
@@ -891,8 +901,7 @@ body.lp-hero{background:var(--paper)!important;color:#1C211D}html:has(body.lp-he
   <div class="lp-in">
    <div class="lp-eyebrow">Pricing</div>
    <h2 class="lp-h">Try everything free for 7 days. <em>Then less than a samosa a week.</em></h2>
-   <div class="pr-toggle" role="tablist" aria-label="Billing period"><button class="on" data-per="month" role="tab">Monthly</button><button data-per="year" role="tab">Yearly <span>save 33%</span></button></div>
-   <div class="pr-grid">
+   <div class="pr-grid pr-3">
     <div class="pr-card">
      <div class="pr-name">Free</div>
      <div class="pr-price"><b>₹0</b><span>forever</span></div>
@@ -906,8 +915,8 @@ body.lp-hero{background:var(--paper)!important;color:#1C211D}html:has(body.lp-he
     </div>
     <div class="pr-card pro">
      <div class="pr-badge">7 days free</div>
-     <div class="pr-name">Pro</div>
-     <div class="pr-price"><b class="pr-amt" data-m="₹99" data-y="₹799">₹99</b><span class="pr-per" data-m="per month" data-y="per year · ₹67/month">per month</span></div>
+     <div class="pr-name">Pro Monthly</div>
+     <div class="pr-price"><b>₹99</b><span>per month</span></div>
      <ul>
       <li><b>Everything in Free</b></li>
       <li>Your personal 7-day Indian diet chart</li>
@@ -918,9 +927,22 @@ body.lp-hero{background:var(--paper)!important;color:#1C211D}html:has(body.lp-he
       <li>Workout studio with guided exercises</li>
      </ul>
      <button class="btn pr-go" data-plan="pro">Start 7-day free trial</button>
-     <div class="pr-note">No card needed for the trial. Plans don’t auto-renew — you’re never charged without paying yourself.</div>
+    </div>
+    <div class="pr-card pro best">
+     <div class="pr-badge gold">Best value · save 33%</div>
+     <div class="pr-name">Pro Yearly</div>
+     <div class="pr-price"><b>₹799</b><span>per year</span></div>
+     <div class="pr-sub">Just ₹67 a month — 4 months free compared to monthly.</div>
+     <ul>
+      <li><b>Everything in Pro Monthly</b></li>
+      <li>One payment for the whole year</li>
+      <li>Enough time to reach your goal and keep it</li>
+      <li>Also starts with 7 days free</li>
+     </ul>
+     <button class="btn pr-go" data-plan="pro">Start 7-day free trial</button>
     </div>
    </div>
+   <p class="pr-note pr-foot">No card needed for the trial. Plans don’t auto-renew — you’re never charged unless you pay yourself. Full refund within 7 days of your first payment.</p>
   </div>
  </section>
 
@@ -2520,13 +2542,12 @@ function renderPro(){const o=$('proOut');if(!o)return;const b=BILL||{paywall:fal
  else status=`<div class="pro-st end"><b>Your free trial has ended</b><span>${why||'Your food log, water, steps and weight tracking stay free forever.'}</span></div>`;
  const canBuy=b.paywall&&!b.guest;
  o.innerHTML=`<div class="pro-head"><div class="eyebrow">FitMentor Pro</div><h2>A plan made for your body — and one that keeps up.</h2></div>${status}
- <div class="pr-toggle" id="proToggle"><button data-per="month" class="${proPer==='month'?'on':''}">Monthly</button><button data-per="year" class="${proPer==='year'?'on':''}">Yearly <span>save 33%</span></button></div>
- <div class="pro-card"><div class="pr-price"><b>${rupees(pl[proPer].amount)}</b><span>${proPer==='month'?'for 30 days':'for 365 days · '+rupees(pl.year.amount/12)+'/month'}</span></div>
+ <div class="pro-card"><div class="plan-opts" role="radiogroup" aria-label="Choose a plan"><button class="plan-opt ${proPer==='month'?'on':''}" data-per="month" role="radio" aria-checked="${proPer==='month'}"><span>Monthly</span><b>${rupees(pl.month.amount)}</b><span>for 30 days</span></button><button class="plan-opt ${proPer==='year'?'on':''}" data-per="year" role="radio" aria-checked="${proPer==='year'}"><i>Best value</i><span>Yearly</span><b>${rupees(pl.year.amount)}</b><span>${rupees(pl.year.amount/12)}/month · save 33%</span></button></div>
  <ul class="pro-list"><li>Personal 7-day Indian diet chart · swaps · PDF</li><li>Weekly check-in that adjusts your calories</li><li>AI mentor, 24×7</li><li>Log food by photo or by typing a sentence</li><li>Workout studio with guided exercises</li></ul>
  ${canBuy?`<button class="btn" id="proBuy">${b.pro?'Add':'Get'} Pro · ${rupees(pl[proPer].amount)}</button>`:b.paywall?'':`<button class="btn" onclick="go('chart')">Open my diet chart</button>`}
  <div class="pr-note">One-time payment by UPI, card or netbanking through Razorpay. It does not renew automatically — you’ll never be charged without paying yourself. Full refund within 7 days of your first payment. <a href="/refund.html" target="_blank" rel="noopener">Refund policy</a> · <a href="/terms.html" target="_blank" rel="noopener">Terms</a></div>
  <div class="err" id="proErr" role="alert"></div></div>`;
- o.querySelectorAll('#proToggle button').forEach(x=>x.onclick=()=>{proPer=x.dataset.per;renderPro()});
+ o.querySelectorAll('.plan-opt').forEach(x=>x.onclick=()=>{proPer=x.dataset.per;renderPro()});
  const bb=$('proBuy');if(bb)bb.onclick=()=>buyPro(proPer,bb);
  if(TOKEN_()&&(!BILL||Date.now()-(renderPro.t||0)>60000)){renderPro.t=Date.now();fetchBill()}}
 function loadRzp(){return new Promise((ok,no)=>{if(window.Razorpay)return ok();const sc=document.createElement('script');sc.src='https://checkout.razorpay.com/v1/checkout.js';sc.onload=ok;sc.onerror=()=>no(new Error('load'));document.head.appendChild(sc)})}
@@ -2538,8 +2559,7 @@ async function buyPro(plan,btn){const err=$('proErr');err.textContent='';btn.dis
   rz.on('payment.failed',r=>{err.textContent='Payment failed: '+((r.error&&r.error.description)||'please try again.')});rz.open()}
  catch(e){err.textContent=e.message==='load'?'Couldn’t load the payment window. Check your internet and try again.':(e.message||'Could not start payment.');btn.disabled=false;btn.textContent=t0}}
 // landing pricing section
-(function(){const tg=document.querySelectorAll('#lpPricing .pr-toggle button');tg.forEach(b=>b.onclick=()=>{tg.forEach(x=>x.classList.toggle('on',x===b));const y=b.dataset.per==='year';document.querySelectorAll('#lpPricing [data-m]').forEach(e=>e.textContent=y?e.dataset.y:e.dataset.m)});
- document.querySelectorAll('#lpPricing .pr-go').forEach(b=>b.onclick=()=>$('heroStart').click())})();
+(function(){document.querySelectorAll('#lpPricing .pr-go').forEach(b=>b.onclick=()=>$('heroStart').click())})();
 
 /*BILL-END*/
 /*LEARN-START*/
