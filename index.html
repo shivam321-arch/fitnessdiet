@@ -8,7 +8,7 @@
 <meta name="theme-color" content="#F6F2EA">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..600;1,9..144,300..500&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="preconnect" href="https://videos.pexels.com" crossorigin><link rel="preconnect" href="https://images.pexels.com">
+<link rel="preconnect" href="https://videos.pexels.com" crossorigin><link rel="preload" as="image" href="https://images.pexels.com/videos/32620160/active-lifestyle-athletic-woman-cardio-exercise-exercise-in-nature-32620160.jpeg?auto=compress&cs=tinysrgb&w=1280"><link rel="preconnect" href="https://images.pexels.com">
 <style>
 :root{
  --bg:#121411;--bg2:#171A16;--card:#1B1F1A;--card2:#22271F;--glass:rgba(24,27,23,.86);
@@ -673,9 +673,10 @@ body.lp-hero{background:var(--paper)!important;color:#1C211D}html:has(body.lp-he
  <div class="lp-bar"><button class="logo" type="button" id="lpLogo" aria-label="FitMentor"><i><b>F</b></i><div><h1>FitMentor</h1></div></button><div class="lp-bar-r" id="lpBarR"></div></div>
  <div class="fm-hero" id="heroWrap">
   <div class="fm-media" aria-hidden="true">
-   <video class="fm-vid on" id="hv0" muted playsinline loop preload="auto" poster="https://images.pexels.com/videos/8811060/pexels-photo-8811060.jpeg?auto=compress&cs=tinysrgb&w=1280"></video>
-   <video class="fm-vid" id="hv1" muted playsinline loop preload="none" poster="https://images.pexels.com/videos/7351818/pexels-photo-7351818.jpeg?auto=compress&cs=tinysrgb&w=1280"></video>
-   <video class="fm-vid" id="hv2" muted playsinline loop preload="none" poster="https://images.pexels.com/videos/7351824/pexels-photo-7351824.jpeg?auto=compress&cs=tinysrgb&w=1280"></video>
+   <video class="fm-vid on" id="hv0" muted playsinline loop preload="auto" poster="https://images.pexels.com/videos/32620160/active-lifestyle-athletic-woman-cardio-exercise-exercise-in-nature-32620160.jpeg?auto=compress&cs=tinysrgb&w=1280"></video>
+   <video class="fm-vid" id="hv1" muted playsinline loop preload="none" poster="https://images.pexels.com/videos/8811060/pexels-photo-8811060.jpeg?auto=compress&cs=tinysrgb&w=1280"></video>
+   <video class="fm-vid" id="hv2" muted playsinline loop preload="none" poster="https://images.pexels.com/videos/8344012/pexels-photo-8344012.jpeg?auto=compress&cs=tinysrgb&w=1280"></video>
+   <video class="fm-vid" id="hv3" muted playsinline loop preload="none" poster="https://images.pexels.com/videos/9001929/beautiful-brunette-comfort-cushion-9001929.jpeg?auto=compress&cs=tinysrgb&w=1280"></video>
   </div>
   <div class="fm-shade" aria-hidden="true"></div>
   <div class="fm-copy">
@@ -684,7 +685,7 @@ body.lp-hero{background:var(--paper)!important;color:#1C211D}html:has(body.lp-he
    <p class="fm-sub">A 7-day diet chart of your own roti, dal and sabzi — portions set for your body, protein in every meal, adjusted every week.</p>
    <div class="fm-ctas"><button class="btn fm-cta" id="heroStart">Get my free diet chart</button><button class="fm-link" id="heroMore">Why diets failed me →</button></div>
   </div>
-  <div class="fm-caption" id="hvCap" aria-hidden="true"><span class="on">Your ghar ka khana</span><span>Cooked the way you always do</span><span>A body that feels strong</span></div>
+  <div class="fm-caption" id="hvCap" aria-hidden="true"><span class="on">Wake up with energy</span><span>On your own ghar ka khana</span><span>Stronger, together</span><span>Fit, right at home</span></div>
   <button class="fm-pause" id="hvPause" type="button" aria-label="Pause background video"><svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg></button>
  </div>
  <div class="fm-proof" aria-label="What FitMentor is built on">
@@ -3022,10 +3023,10 @@ function renderHero(){
  if(!window.lpBarSc){window.lpBarSc=1;addEventListener('scroll',()=>{const b=document.querySelector('#v-hero .lp-bar'),h=$('heroWrap');if(b&&h)b.classList.toggle('solid',h.getBoundingClientRect().bottom<70)},{passive:true})}
  const bb=document.querySelector('#v-hero .lp-bar');if(bb)bb.classList.toggle('solid',$('heroWrap').getBoundingClientRect().bottom<70);
 }
-const HV=[['8811060','25'],['7351818','24'],['7351824','24']];let hvT=null,hvI=0,hvPaused=false;
+const HV=[["https://videos.pexels.com/video-files/32620160/13910151_960_540_24fps.mp4", "https://videos.pexels.com/video-files/32620160/13910152_1280_720_24fps.mp4"], ["https://videos.pexels.com/video-files/8811060/8811060-sd_960_540_25fps.mp4", "https://videos.pexels.com/video-files/8811060/8811060-hd_1280_720_25fps.mp4"], ["https://videos.pexels.com/video-files/8344012/8344012-sd_960_540_25fps.mp4", "https://videos.pexels.com/video-files/8344012/8344012-hd_1280_720_25fps.mp4"], ["https://videos.pexels.com/video-files/9001929/9001929-sd_960_540_25fps.mp4", "https://videos.pexels.com/video-files/9001929/9001929-hd_1280_720_25fps.mp4"]];let hvT=null,hvI=0,hvPaused=false;
 function heroVideo(){const reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;const save=navigator.connection&&navigator.connection.saveData;
  const q=innerWidth<700?'sd_960_540':'hd_1280_720',v0=$('hv0');if(!v0)return;
- const src=i=>`https://videos.pexels.com/video-files/${HV[i][0]}/${HV[i][0]}-${q}_${HV[i][1]}fps.mp4`;
+ const src=i=>HV[i][q==='hd_1280_720'?1:0];
  if(reduce||save){$('hvPause').classList.add('hide');return}
  document.querySelectorAll('.fm-vid').forEach(v=>{v.muted=true;v.defaultMuted=true;v.playsInline=true;if(!v.dataset.w){v.dataset.w=1;['canplay','loadeddata'].forEach(ev=>v.addEventListener(ev,()=>{if(!hvPaused&&v.classList.contains('on')&&$('v-hero').classList.contains('on')&&v.paused)v.play().catch(()=>{})}))}});
  if(!v0.src)v0.src=src(0);const kick=()=>{const c=document.querySelector('.fm-vid.on');if(c&&c.paused&&!hvPaused&&$('v-hero').classList.contains('on'))c.play().catch(()=>{})};kick();setTimeout(kick,600);setTimeout(kick,2000);if(!window.hvKick){window.hvKick=1;['touchstart','scroll','click'].forEach(ev=>addEventListener(ev,kick,{passive:true,once:true}));document.addEventListener('visibilitychange',()=>{if(!document.hidden)kick()})}
