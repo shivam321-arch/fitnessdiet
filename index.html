@@ -585,6 +585,51 @@ body.lp-hero{background:var(--paper)!important;color:#1C211D}html:has(body.lp-he
 .tiles .card .eyebrow{margin-bottom:4px}
 .kpi b{font-family:var(--disp);font-weight:600;letter-spacing:-.02em}
 @media(min-width:1000px){.dash .c-hero{grid-column:span 7}.dash .c-side{grid-column:span 5}}
+
+/* ---- v2 fixes (re-added to the main stylesheet) ---- */
+.welcome{flex-wrap:nowrap;align-items:center}
+.score{padding:5px 12px 5px 5px;gap:8px}.score svg{width:34px;height:34px}.score b{font-size:16px}
+.glass3d{transform:scale(.82);transform-origin:center}
+.plate{filter:none}
+.lp-cmp td:first-child,.lp-cmp th:first-child{color:#2E332D!important;text-align:left}
+.lp-ic{border-bottom:0!important;padding-bottom:0!important}
+.orb{background:radial-gradient(circle at 35% 30%,color-mix(in srgb,var(--pri) 55%,#fff),var(--pri) 70%)!important;box-shadow:0 0 0 6px var(--pri2)!important;animation:none!important}
+.orb::before,.orb::after{display:none!important}
+@media(max-width:560px){.welcome{flex-wrap:nowrap!important}.welcome>div:first-child{min-width:0}.score .tiny{display:none}.score{padding:4px 10px 4px 4px}}
+.fm-shade{background:linear-gradient(180deg,rgba(14,12,8,.5) 0%,rgba(14,12,8,.08) 20%,rgba(14,12,8,.18) 38%,rgba(14,12,8,.78) 66%,rgba(14,12,8,.9) 100%)}
+.fm-h{font-weight:430;text-shadow:0 2px 24px rgba(0,0,0,.35)}.fm-h em{font-weight:350}
+.fm-sub{text-shadow:0 1px 12px rgba(0,0,0,.4)}
+.auth-card{position:relative}.auth-x{position:absolute;top:14px;left:14px;border:0;background:var(--card2);color:var(--ink);font:inherit;font-size:13px;font-weight:600;padding:7px 12px;border-radius:999px;cursor:pointer}.auth-x:hover{background:var(--pri2);color:var(--pri)}
+/* ---- pricing / pro ---- */
+.pr-toggle{display:inline-flex;gap:4px;padding:4px;border-radius:999px;background:#FFFDF8;box-shadow:0 0 0 1px rgba(28,33,29,.1);margin:0 0 22px}
+.pr-toggle button{border:0;background:none;font:inherit;font-weight:600;font-size:14px;padding:9px 16px;border-radius:999px;cursor:pointer;color:#5E625A}
+.pr-toggle button.on{background:var(--brand);color:#fff}.pr-toggle button span{font-size:11.5px;font-weight:700;color:#C9860F;margin-left:4px}.pr-toggle button.on span{color:#F3D58E}
+.pr-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px;max-width:860px}
+.pr-card{position:relative;background:#FFFDF8;border-radius:24px;padding:26px 24px;box-shadow:0 0 0 1px rgba(28,33,29,.08);display:flex;flex-direction:column;color:#1C211D}
+.pr-card.pro{box-shadow:0 0 0 2px var(--brand),0 30px 60px -36px rgba(31,93,70,.5)}
+.pr-badge{position:absolute;top:-12px;left:24px;background:#C9860F;color:#fff;font-size:12px;font-weight:700;padding:5px 12px;border-radius:999px}
+.pr-name{font-family:var(--serif);font-size:24px;font-weight:500}
+.pr-price{display:flex;align-items:baseline;gap:8px;margin:8px 0 16px;flex-wrap:wrap}.pr-price b{font-size:42px;font-weight:600;letter-spacing:-.03em;font-variant-numeric:tabular-nums}.pr-price span{color:#6A6E66;font-size:14px}
+.pr-card ul,.pro-list{list-style:none;padding:0;margin:0 0 20px;display:grid;gap:10px;flex:1}
+.pr-card li,.pro-list li{position:relative;padding-left:26px;font-size:15px;line-height:1.45}
+.pr-card li::before,.pro-list li::before{content:"";position:absolute;left:0;top:4px;width:16px;height:16px;border-radius:50%;background:var(--pri2) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%231F5D46' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 12l4 4 8-8'/%3E%3C/svg%3E") center/10px no-repeat}
+[data-theme=dark] .pro-list li::before{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%238FD3AE' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 12l4 4 8-8'/%3E%3C/svg%3E")}
+.pr-card .btn{width:100%}
+.pr-note{font-size:12.5px;color:#6A6E66;margin-top:12px;line-height:1.5}.pr-note a{color:var(--pri)}
+#v-pro .pr-note{color:var(--mut)}
+.pro-head h2{font-family:var(--serif);font-weight:400;font-size:clamp(26px,4vw,36px);letter-spacing:-.02em;margin:6px 0 16px;line-height:1.1}
+.pro-st{display:flex;flex-direction:column;gap:4px;padding:16px 18px;border-radius:18px;background:var(--card);box-shadow:var(--sh);margin-bottom:18px}
+.pro-st span{color:var(--mut);font-size:14px}.pro-st .btn{width:auto;align-self:flex-start;margin-top:10px}
+.pro-st.ok{background:var(--goodbg)}.pro-st.end{background:var(--warnbg)}
+#v-pro .pr-toggle{background:var(--card);box-shadow:0 0 0 1px var(--line2)}#v-pro .pr-toggle button{color:var(--mut)}#v-pro .pr-toggle button.on{background:var(--pri);color:var(--pri-ink)}
+.pro-card{background:var(--card);border-radius:24px;padding:24px;box-shadow:0 0 0 2px var(--pri);max-width:520px}
+.pro-card .pr-price span{color:var(--mut)}.pro-card .btn{width:100%}
+#v-pro #proOut{max-width:560px}
+.trial-bar{display:flex;align-items:center;gap:14px;padding:14px 16px;background:var(--pri2);box-shadow:0 0 0 1px color-mix(in srgb,var(--pri) 25%,transparent)}
+.trial-bar>div{flex:1;display:flex;flex-direction:column;gap:2px}.trial-bar b{font-size:15px}.trial-bar span{font-size:13px;color:var(--mut)}
+.trial-bar .btn{width:auto;flex:0 0 auto}.trial-bar.end{background:var(--warnbg)}
+@media(max-width:560px){.trial-bar{flex-wrap:wrap}.trial-bar .btn{width:100%}}
+.pr-card ul,.pro-list{align-content:start}
 </style>
 <script>try{const t=localStorage.getItem('fm_theme');if(t)document.documentElement.dataset.theme=JSON.parse(t)}catch(e){}</script>
 </head>
@@ -840,10 +885,49 @@ body.lp-hero{background:var(--paper)!important;color:#1C211D}html:has(body.lp-he
   </div>
  </section>
 
+ <!-- 8b. PRICING -->
+ <section class="lp-band lp-alt" id="lpPricing">
+  <div class="lp-in">
+   <div class="lp-eyebrow">Pricing</div>
+   <h2 class="lp-h">Try everything free for 7 days. <em>Then less than a samosa a week.</em></h2>
+   <div class="pr-toggle" role="tablist" aria-label="Billing period"><button class="on" data-per="month" role="tab">Monthly</button><button data-per="year" role="tab">Yearly <span>save 33%</span></button></div>
+   <div class="pr-grid">
+    <div class="pr-card">
+     <div class="pr-name">Free</div>
+     <div class="pr-price"><b>₹0</b><span>forever</span></div>
+     <ul>
+      <li>Food log with 90+ Indian foods</li>
+      <li>Calories, protein, water and steps</li>
+      <li>Weight and body tracking</li>
+      <li>Learn: why diets fail, what works</li>
+     </ul>
+     <button class="btn ghost pr-go" data-plan="free">Start free</button>
+    </div>
+    <div class="pr-card pro">
+     <div class="pr-badge">7 days free</div>
+     <div class="pr-name">Pro</div>
+     <div class="pr-price"><b class="pr-amt" data-m="₹99" data-y="₹799">₹99</b><span class="pr-per" data-m="per month" data-y="per year · ₹67/month">per month</span></div>
+     <ul>
+      <li><b>Everything in Free</b></li>
+      <li>Your personal 7-day Indian diet chart</li>
+      <li>Swap any dish · download as PDF</li>
+      <li>Weekly check-in that adjusts your plan</li>
+      <li>AI mentor, 24×7</li>
+      <li>Log food by photo or by typing a sentence</li>
+      <li>Workout studio with guided exercises</li>
+     </ul>
+     <button class="btn pr-go" data-plan="pro">Start 7-day free trial</button>
+     <div class="pr-note">No card needed for the trial. Plans don’t auto-renew — you’re never charged without paying yourself.</div>
+    </div>
+   </div>
+  </div>
+ </section>
+
  <!-- 9. FAQ -->
  <section class="lp-band lp-light">
   <div class="lp-in lp-faq">
    <div class="lp-eyebrow">Questions</div>
+   <details><summary>What does it cost?</summary><p>Food logging and tracking are free forever. Pro — your personal diet chart, weekly adjustments, the AI mentor, photo logging and the workout studio — is free for 7 days, then ₹99 a month or ₹799 a year. Plans don’t renew automatically, and you can ask for a full refund within 7 days of your first payment. <a href="/refund.html">Refund policy</a>.</p></details>
    <h2 class="lp-h">Before you start.</h2>
    <details><summary>Do I have to give up roti and rice?</summary><p>No. Your plan uses roti, rice, dal and sabzi in the right portions for your goal. Most people lose weight on food they already eat — just measured.</p></details>
    <details><summary>Do I need a gym?</summary><p>No. Walking and home workouts are enough to start. If you go to a gym, your workout plan uses the equipment there.</p></details>
@@ -862,7 +946,7 @@ body.lp-hero{background:var(--paper)!important;color:#1C211D}html:has(body.lp-he
    <h2 class="lp-h">You’ve tried everything else.<br><em>Now try a plan made for you.</em></h2>
    <p class="lp-sub">2 minutes to start. Your first diet chart is free.</p>
    <button class="btn glow lp-cta" id="heroStart2">Get my free diet chart →</button>
-   <div class="lp-foot">FitMentor gives general nutrition information, not medical advice. Results vary from person to person. · <a href="/privacy.html">Privacy</a> · Videos: <a href="https://www.pexels.com" target="_blank" rel="noopener">Pexels</a></div>
+   <div class="lp-foot">FitMentor gives general nutrition information, not medical advice. Results vary from person to person. · <a href="/privacy.html">Privacy</a> · <a href="/terms.html">Terms</a> · <a href="/refund.html">Refunds</a> · <a href="/contact.html">Contact</a> · Videos: <a href="https://www.pexels.com" target="_blank" rel="noopener">Pexels</a></div>
   </div>
  </section>
 </section>
@@ -883,6 +967,7 @@ body.lp-hero{background:var(--paper)!important;color:#1C211D}html:has(body.lp-he
 <!-- ============ AAJ / DASHBOARD ============ -->
 <section class="view" id="v-home">
  <div class="dash">
+  <div class="card c-full trial-bar hide" id="trialBar"></div>
   <div class="card c-hero">
    <div class="welcome">
     <div><div class="eyebrow" id="hDate">Today</div><h2 id="hWelcome">Welcome back</h2></div>
@@ -1028,6 +1113,11 @@ body.lp-hero{background:var(--paper)!important;color:#1C211D}html:has(body.lp-he
  </div>
 </section>
 
+<section class="view" id="v-pro" aria-label="FitMentor Pro">
+ <button class="back" onclick="history.length>1?history.back():go('home')">← Back</button>
+ <div id="proOut"></div>
+</section>
+
 <section class="view" id="v-more">
   <div class="card flat">
     <div class="morelist">
@@ -1037,6 +1127,7 @@ body.lp-hero{background:var(--paper)!important;color:#1C211D}html:has(body.lp-he
       <button onclick="go('protein')"><span class="mi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3c4 0 7 6.5 7 11a7 7 0 0 1-14 0c0-4.5 3-11 7-11z"/></svg></span><b>Protein options</b><span class="small muted">What you can have</span></button>
       <button onclick="go('water')"><span class="mi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3s6 6.5 6 11a6 6 0 0 1-12 0c0-4.5 6-11 6-11z"/></svg></span><b>Water & steps</b><span class="small muted">Weekly plan</span></button>
       <button onclick="go('guide')"><span class="mi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11"/><circle cx="4.5" cy="6" r="1"/><circle cx="4.5" cy="12" r="1"/><circle cx="4.5" cy="18" r="1"/></svg></span><b>My full plan</b><span class="small muted">Diet + workout</span></button>
+      <button onclick="go('pro')"><span class="mi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l2.6 5.3 5.8.8-4.2 4.1 1 5.8L12 16.3 6.8 19l1-5.8L3.6 9.1l5.8-.8z"/></svg></span><b>Plan &amp; billing</b><span class="small muted" id="moreBillSub">Free trial · Pro</span></button>
       <button onclick="openLearn('articles')"><span class="mi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 21V5M9 7h6"/></svg></span><b>Learn</b><span class="small muted">Articles, videos, stories</span></button>
       <button onclick="go('settings')"><span class="mi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></span><b>Profile & settings</b><span class="small muted">Theme, edit, export, reset</span></button>
     </div>
@@ -1998,9 +2089,10 @@ function serverAI(){const f=async(input,opts={})=>{const body={tier:{quick:'quic
  if(Array.isArray(input))body.messages=input.map(m=>({role:m.role,content:typeof m.content==='string'?m.content:String(m.content||'')}));else body.prompt=String(input);
  if(opts.images&&opts.images.length)body.images=await Promise.all(opts.images.map(async b=>({media:b.type||'image/jpeg',data:await blobB64(b)})));
  const slow=setTimeout(()=>toast('Waking up the AI server… this can take up to a minute the first time.'),6000);
- let r;try{r=await fetch(AI_SERVER+'/api/ai',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)})}catch(e){clearTimeout(slow);throw{code:'network'}}
+ const hd={'Content-Type':'application/json'};const tk=TOKEN_();if(tk)hd.Authorization='Bearer '+tk;
+ let r;try{r=await fetch(AI_SERVER+'/api/ai',{method:'POST',headers:hd,body:JSON.stringify(body)})}catch(e){clearTimeout(slow);throw{code:'network'}}
  clearTimeout(slow);const d=await r.json().catch(()=>({}));
- if(r.status===429)throw{code:'rate_limited'};if(r.status===503)throw{code:'off'};if(!r.ok||!d.text)throw{code:'server',msg:d.error};
+ if(r.status===402||(r.status===401&&d.code==='login')){if(d.code!=='login')fetchBill();setTimeout(()=>go('pro'),900);throw{code:'server',msg:d.error}}if(r.status===429)throw{code:'rate_limited'};if(r.status===503)throw{code:'off'};if(!r.ok||!d.text)throw{code:'server',msg:d.error};
  if(opts.onText)try{opts.onText({text:d.text})}catch(e){}return{text:d.text}};return f}
 (async()=>{try{if(window.claude&&claude.use){AI=await claude.use('sample');if(AI){try{AIimg=!!(await AI.limits()).images}catch(e){AIimg=false}}DICT=await claude.use('dictation');if(DICT)$('micBtn').classList.remove('hide')}else if(/^https?:/.test(location.protocol)){AI=serverAI();AIimg=true;fetch(AI_SERVER+'/health').catch(()=>{})}}catch(e){}refreshAIstate()})();
 function refreshAIstate(){['descGo','chatSend','planGo'].forEach(id=>{const b=$(id);if(b)b.title=AI?'':'AI isn’t available in this view'});$('photoGo').disabled=!(AI&&AIimg&&photoBlob)}
@@ -2014,13 +2106,14 @@ const SAFETY_RULES=`Rules: You are FitMentor, a friendly diet and gym mentor for
 // ================= navigation =================
 const MAIN=['home','mentor','log','progress','more'];
 function go(v,pop){
+ if(PRO_VIEWS[v]&&P&&!proOK()){proFrom=v;v='pro'}
  {const md=document.getElementById('modal');if(md)md.classList.remove('on')}
  if(!P&&v!=='onb'&&v!=='hero'&&v!=='auth'&&v!=='learn'){startOnb();return}
  try{const cur=history.state&&history.state.v;if(!pop&&cur!==v){const url=location.pathname+location.search+(v==='hero'?'':'#'+v);if(cur)history.pushState({v},'',url);else history.replaceState({v},'',url)}}catch(e){}
  const land=v==='hero'||v==='auth'||v==='learn';document.body.classList.toggle('landing',land);document.body.classList.toggle('lp-hero',v==='hero');document.querySelector('.top').classList.toggle('hide',land);
  document.querySelector('nav.bottom').classList.toggle('hide',land);if(!land)heroStop();document.querySelectorAll('.view').forEach(s=>s.classList.remove('on'));$('v-'+v).classList.add('on');
  const nv=MAIN.includes(v)?v:'more';document.querySelectorAll('nav.bottom button').forEach(b=>b.classList.toggle('on',b.dataset.v===nv));
- ({hero:renderHero,learn:renderLearn,auth:renderAuth,home:renderHome,log:renderLog,mentor:renderMentor,progress:renderProgress,protein:renderProtein,ex:renderEx,water:renderWater,guide:renderGuide,settings:renderSettings,chart:renderChart}[v]||(()=>{}))();
+ ({hero:renderHero,learn:renderLearn,pro:renderPro,auth:renderAuth,home:renderHome,log:renderLog,mentor:renderMentor,progress:renderProgress,protein:renderProtein,ex:renderEx,water:renderWater,guide:renderGuide,settings:renderSettings,chart:renderChart}[v]||(()=>{}))();
  collectFigs();window.scrollTo({top:0,behavior:'smooth'});
 }
 document.querySelectorAll('nav.bottom button').forEach(b=>b.onclick=()=>go(b.dataset.v));
@@ -2166,7 +2259,7 @@ function renderHome(){
   :`<div class="tm-num"><span class="tm-k">${fmt(Math.abs(left))}</span><span class="tm-u">${left>=0?'kcal left today':'kcal over today'}</span></div><div class="tm-eq">${fmt(t.kcal)} goal <span>−</span> ${fmt(T.k)} eaten <span>=</span> <b>${left>=0?fmt(left)+' left':fmt(-left)+' over'}</b></div><div class="tm-bar"><i style="width:0;background:${T.k>t.kcal*1.05?'var(--fat)':'var(--pri)'}" data-w="${Math.min(100,t.kcal?T.k/t.kcal*100:0)}"></i></div>`)
   +`<div class="tm-mac">${pbar('Protein',T.p,t.p,'var(--pro)',' g')}${pbar('Carbs',T.c,t.c,'var(--carb)',' g')}${pbar('Fat',T.f,t.f,'var(--fat)',' g')}</div>`;
  requestAnimationFrame(()=>requestAnimationFrame(()=>$('todayMain').querySelectorAll('[data-w]').forEach(b=>b.style.width=b.dataset.w+'%')));
- renderNextMeal();
+ renderNextMeal();paintTrialBar();
  $('hWater').textContent=`${L.water} / ${glasses}`;$('glassViz').innerHTML=glassSVG(L.water/glasses,'gv');
  $('hSteps').textContent=fmt(L.steps);$('stepBar').style.width=Math.min(100,L.steps/t.steps*100)+'%';$('hStepIn').value='';
  const st=streak();$('hStreak').textContent=st+(st===1?' day':' days');
@@ -2184,7 +2277,7 @@ function renderHome(){
 function planToday(){try{const c=getChart();if(!c||!c.days||!c.days.length)return null;const td=curDay();let di=c.days.findIndex(d=>d.date===td);if(di<0){const diff=Math.round((new Date(td+'T12:00')-new Date(c.days[0].date+'T12:00'))/864e5);di=((diff%c.days.length)+c.days.length)%c.days.length}return {c,di,d:c.days[di]}}catch(e){return null}}
 const tMin=t=>{const m=String(t||'').match(/(\d+):(\d+)\s*(am|pm)/i);if(!m)return 0;let h=+m[1]%12;if(/pm/i.test(m[3]))h+=12;return h*60+ +m[2]};
 const fName=n=>{const m=String(n).match(/^(.*?)\s*\[(.*)\]\s*$/);return m?[m[1],m[2]]:[n,'']};
-function renderNextMeal(){const box=$('nextMeal');if(!box)return;const pt=planToday();if(!pt){box.innerHTML=`<div class="eyebrow">Your diet chart</div><h2 class="nm-t">Get your 7-day plan</h2><p class="small muted">Meals with exact portions for your body.</p><button class="btn sm" onclick="go('chart')">Open diet chart →</button>`;return}
+function renderNextMeal(){const box=$('nextMeal');if(!box)return;if(!proOK()){box.innerHTML=`<div class="eyebrow">Your diet chart · Pro</div><h2 class="nm-t">Know exactly what to eat next</h2><p class="small muted" style="margin:8px 0 14px">Your 7-day Indian diet chart with portions, swaps and weekly adjustments.</p><button class="btn sm" onclick="go('pro')">${BILL&&BILL.guest?'Start 7-day free trial':'Unlock with Pro · ₹99/mo'}</button>`;return}const pt=planToday();if(!pt){box.innerHTML=`<div class="eyebrow">Your diet chart</div><h2 class="nm-t">Get your 7-day plan</h2><p class="small muted">Meals with exact portions for your body.</p><button class="btn sm" onclick="go('chart')">Open diet chart →</button>`;return}
  const {d,di}=pt,L=dayLog(),isT=curDay()===today(),nc=P.t.noCal,meals=d.meals.filter(m=>m.items.length&&EN.mealTot(m).k>=40),done=new Set(L.food.filter(f=>f.plan).map(f=>f.plan));
  const now=new Date().getHours()*60+new Date().getMinutes();
  let mi=isT?meals.findIndex(m=>!done.has(m.slot)&&tMin(m.time)+60>=now):meals.findIndex(m=>!done.has(m.slot));
@@ -2251,8 +2344,8 @@ function renderLog(){
  $('mealChips').querySelectorAll('.chip').forEach(b=>b.onclick=()=>{curMeal=b.dataset.m;renderLog()});
  setMode(logMode);
 }
-function setMode(m){logMode=m;document.querySelectorAll('#logTabs button').forEach(b=>b.classList.toggle('on',b.dataset.m===m));['describe','photo','search','recent'].forEach(k=>$('lm-'+k).classList.toggle('hide',k!==m));if(m==='search'){renderCats();renderList()}if(m==='recent')renderRecent();refreshAIstate()}
-document.querySelectorAll('#logTabs button').forEach(b=>b.onclick=()=>setMode(b.dataset.m));
+function setMode(m,user){if((m==='describe'||m==='photo')&&!proOK()){if(user){proFrom='log';go('pro');return}m='search'}logMode=m;document.querySelectorAll('#logTabs button').forEach(b=>b.classList.toggle('on',b.dataset.m===m));['describe','photo','search','recent'].forEach(k=>$('lm-'+k).classList.toggle('hide',k!==m));if(m==='search'){renderCats();renderList()}if(m==='recent')renderRecent();refreshAIstate()}
+document.querySelectorAll('#logTabs button').forEach(b=>b.onclick=()=>setMode(b.dataset.m,true));
 
 function foodListForAI(){return FOODS.filter(f=>dietOK(f.d)).map(f=>`${f.id}|${f.n}|${f.t==='g'?'per100g':'per '+f.u}`).join('\n')}
 function fromMatch(it){const f=FOODS[it.id];if(!f)return null;let mult,lbl;if(f.t==='g'){const g=Math.max(0,+it.grams||0);if(!g)return null;mult=g/100;lbl=`${it.qty||''} ${it.unit||''} (~${r0(g)} g)`.trim()}else{const q=Math.max(0,+it.qty||0);if(!q)return null;mult=q;lbl=`${q} ${f.u}`}const oil=f.s==='cooked'&&it.oil==='high'?1.25:f.s==='cooked'&&it.oil==='low'?.85:1;return{n:f.n,k:r0(f.k*mult*oil),p:r1(f.p*mult),c:r1(f.cb*mult),f:r1(f.ft*mult*oil),lbl,src:f.c==='My foods'?'custom':'db'}}
@@ -2394,6 +2487,60 @@ const NM={
 };
 const bi=n=>NM[n]||n;
 FOODS.forEach(f=>{f.n=bi(f.n)});PROT.forEach(x=>{x.n=bi(x.n)});
+/*BILL-START*/
+// ================= BILLING: 7-day trial, Pro via Razorpay =================
+const PRO_VIEWS={chart:1,mentor:1,ex:1,plan:1};
+let BILL=S.get('bill',null),proFrom=null;
+const rupees=p=>'₹'+Math.round(p/100).toLocaleString('en-IN');
+// Paywall sirf tab jab server bole (Razorpay keys set). Network na ho to user ko lock nahi karte.
+function proOK(){if(!BILL||!BILL.paywall)return true;if(BILL.active)return true;
+ // trial/pro ki tareekh local cache se bhi dekh lo (offline)
+ const now=Date.now()/1000;return (BILL.pro_until&&BILL.pro_until>now)||(!BILL.guest&&BILL.trial_end&&BILL.trial_end>now&&BILL.trial)}
+function setBill(b){if(!b)return;BILL=b;S._raw('bill',b);paintTrialBar();const ms=$('moreBillSub');if(ms)ms.textContent=billLine();
+ if($('v-pro')&&$('v-pro').classList.contains('on'))renderPro()}
+async function fetchBill(){try{const r=await api('/api/billing/status',{},60000);setBill(r.billing)}catch(e){}}
+function fmtDate(sec){return new Date(sec*1000).toLocaleDateString('en-IN',{day:'numeric',month:'short',year:'numeric'})}
+function billLine(){if(!BILL||!BILL.paywall)return'Everything is free during launch';if(BILL.pro)return'Pro until '+fmtDate(BILL.pro_until);if(BILL.trial)return`Free trial · ${BILL.trial_days_left} day${BILL.trial_days_left===1?'':'s'} left`;if(BILL.guest)return'Start your 7-day free trial';return'Free plan · upgrade for ₹99/month'}
+function paintTrialBar(){const b=$('trialBar');if(!b)return;
+ if(!BILL||!BILL.paywall||BILL.pro){b.classList.add('hide');return}
+ const ended=!BILL.trial&&!BILL.guest;b.classList.remove('hide');b.classList.toggle('end',ended);
+ b.innerHTML=ended?`<div><b>Your free trial has ended</b><span>Your food log and tracking stay free. Get your diet chart and AI mentor back for ₹99/month.</span></div><button class="btn sm" onclick="go('pro')">Upgrade</button>`
+  :BILL.guest?`<div><b>Start your 7-day free trial</b><span>Create a free account to unlock your diet chart and AI mentor.</span></div><button class="btn sm" onclick="go('auth')">Create account</button>`
+  :`<div><b>Pro free trial · ${BILL.trial_days_left} day${BILL.trial_days_left===1?'':'s'} left</b><span>Ends ${fmtDate(BILL.trial_end)}. After that ₹99/month — no auto-charge.</span></div><button class="btn ghost sm" onclick="go('pro')">See plans</button>`}
+let proPer='month';
+function renderPro(){const o=$('proOut');if(!o)return;const b=BILL||{paywall:false,plans:{month:{amount:9900,days:30},year:{amount:79900,days:365}}};
+ const pl=b.plans||{month:{amount:9900},year:{amount:79900}};
+ const why=proFrom&&!proOK()?({chart:'Your diet chart is part of Pro.',mentor:'The AI mentor is part of Pro.',ex:'The workout studio is part of Pro.',plan:'AI meal plans are part of Pro.',log:'Photo and “type what you ate” logging are part of Pro.'}[proFrom]||''):'';
+ let status;
+ if(!b.paywall)status=`<div class="pro-st ok"><b>Everything is free during our launch.</b><span>Enjoy all Pro features at no cost for now. We’ll tell you before anything changes.</span></div>`;
+ else if(b.guest)status=`<div class="pro-st"><b>Start your 7-day free trial</b><span>Create a free account — no card needed. Your data is saved safely to it.</span><button class="btn sm" onclick="go('auth')">Create free account</button></div>`;
+ else if(b.pro)status=`<div class="pro-st ok"><b>You’re on Pro</b><span>Active until ${fmtDate(b.pro_until)}. Buying again adds time on top.</span></div>`;
+ else if(b.trial)status=`<div class="pro-st"><b>Free trial · ${b.trial_days_left} day${b.trial_days_left===1?'':'s'} left</b><span>All Pro features are unlocked until ${fmtDate(b.trial_end)}.</span></div>`;
+ else status=`<div class="pro-st end"><b>Your free trial has ended</b><span>${why||'Your food log, water, steps and weight tracking stay free forever.'}</span></div>`;
+ const canBuy=b.paywall&&!b.guest;
+ o.innerHTML=`<div class="pro-head"><div class="eyebrow">FitMentor Pro</div><h2>A plan made for your body — and one that keeps up.</h2></div>${status}
+ <div class="pr-toggle" id="proToggle"><button data-per="month" class="${proPer==='month'?'on':''}">Monthly</button><button data-per="year" class="${proPer==='year'?'on':''}">Yearly <span>save 33%</span></button></div>
+ <div class="pro-card"><div class="pr-price"><b>${rupees(pl[proPer].amount)}</b><span>${proPer==='month'?'for 30 days':'for 365 days · '+rupees(pl.year.amount/12)+'/month'}</span></div>
+ <ul class="pro-list"><li>Personal 7-day Indian diet chart · swaps · PDF</li><li>Weekly check-in that adjusts your calories</li><li>AI mentor, 24×7</li><li>Log food by photo or by typing a sentence</li><li>Workout studio with guided exercises</li></ul>
+ ${canBuy?`<button class="btn" id="proBuy">${b.pro?'Add':'Get'} Pro · ${rupees(pl[proPer].amount)}</button>`:b.paywall?'':`<button class="btn" onclick="go('chart')">Open my diet chart</button>`}
+ <div class="pr-note">One-time payment by UPI, card or netbanking through Razorpay. It does not renew automatically — you’ll never be charged without paying yourself. Full refund within 7 days of your first payment. <a href="/refund.html" target="_blank" rel="noopener">Refund policy</a> · <a href="/terms.html" target="_blank" rel="noopener">Terms</a></div>
+ <div class="err" id="proErr" role="alert"></div></div>`;
+ o.querySelectorAll('#proToggle button').forEach(x=>x.onclick=()=>{proPer=x.dataset.per;renderPro()});
+ const bb=$('proBuy');if(bb)bb.onclick=()=>buyPro(proPer,bb);
+ if(TOKEN_()&&(!BILL||Date.now()-(renderPro.t||0)>60000)){renderPro.t=Date.now();fetchBill()}}
+function loadRzp(){return new Promise((ok,no)=>{if(window.Razorpay)return ok();const sc=document.createElement('script');sc.src='https://checkout.razorpay.com/v1/checkout.js';sc.onload=ok;sc.onerror=()=>no(new Error('load'));document.head.appendChild(sc)})}
+async function buyPro(plan,btn){const err=$('proErr');err.textContent='';btn.disabled=true;const t0=btn.textContent;btn.textContent='Opening payment…';
+ try{await loadRzp();const o=await api('/api/billing/order',{method:'POST',body:JSON.stringify({plan})},60000);
+  const rz=new Razorpay({key:o.key_id,amount:o.amount,currency:'INR',order_id:o.order_id,name:'FitMentor',description:o.name,prefill:{email:o.email||'',name:o.user_name||''},theme:{color:'#1F5D46'},
+   handler:async resp=>{btn.textContent='Confirming…';try{const v=await api('/api/billing/verify',{method:'POST',body:JSON.stringify(resp)},60000);setBill(v.billing);toast('Payment received — welcome to Pro!');proFrom=null;renderPro()}catch(e){err.textContent=e.message||'We could not confirm the payment. If money was taken, Pro will be added within a few minutes.';setTimeout(fetchBill,60000)}finally{btn.disabled=false;btn.textContent=t0}},
+   modal:{ondismiss:()=>{btn.disabled=false;btn.textContent=t0}}});
+  rz.on('payment.failed',r=>{err.textContent='Payment failed: '+((r.error&&r.error.description)||'please try again.')});rz.open()}
+ catch(e){err.textContent=e.message==='load'?'Couldn’t load the payment window. Check your internet and try again.':(e.message||'Could not start payment.');btn.disabled=false;btn.textContent=t0}}
+// landing pricing section
+(function(){const tg=document.querySelectorAll('#lpPricing .pr-toggle button');tg.forEach(b=>b.onclick=()=>{tg.forEach(x=>x.classList.toggle('on',x===b));const y=b.dataset.per==='year';document.querySelectorAll('#lpPricing [data-m]').forEach(e=>e.textContent=y?e.dataset.y:e.dataset.m)});
+ document.querySelectorAll('#lpPricing .pr-go').forEach(b=>b.onclick=()=>$('heroStart').click())})();
+
+/*BILL-END*/
 /*LEARN-START*/
 // ================= LEARN: articles, videos, stories =================
 const LEARN_SRC={
@@ -2812,16 +2959,16 @@ $('authForm').onsubmit=async e=>{e.preventDefault();const email=$('aEmail').valu
   onAuthed(await api(authMode==='up'?'/api/auth/register':'/api/auth/login',{method:'POST',body:JSON.stringify({email,password:pw,name,otp})}))}
  catch(err){$('authErr').textContent=err.name==='AbortError'?'Server is taking too long. Try again.':err.message;if(err.status===409){setAuthMode('in');$('aEmail').value=email;$('authErr').textContent=err.message}}
  finally{$('authGo').disabled=false;authBtn()}};
-async function onAuthed(r){S._raw('token',r.token);S._raw('acct',{email:r.user.email,name:r.user.name,google:r.user.google});paintAcctBtn();
+async function onAuthed(r){S._raw('token',r.token);if(r.user&&r.user.billing)setBill(r.user.billing);S._raw('acct',{email:r.user.email,name:r.user.name,google:r.user.google});paintAcctBtn();
  const sd=r.user.data||{};
  if(sd.profile2){applyData(sd);S._raw('syncAt',r.user.updated);S._raw('changedAt',r.user.updated);location.reload();return}
  if(P){await pushNow();toast('Signed in — your data is now saved to your account');go('home');return}
  if(r.user.name&&!S.get('profile2',null))S._raw('preName',r.user.name);
  startOnb()}
-async function bootSync(){if(!TOKEN_())return;try{const r=await api('/api/me',{},60000);const u=r.user,changed=S.get('changedAt',0),sync=S.get('syncAt',0);
+async function bootSync(){if(!TOKEN_()){fetchBill();return}try{const r=await api('/api/me',{},60000);const u=r.user,changed=S.get('changedAt',0),sync=S.get('syncAt',0);if(u.billing)setBill(u.billing);
   if(u.data&&u.data.profile2&&u.updated>sync&&u.updated>changed){applyData(u.data);S._raw('syncAt',u.updated);S._raw('changedAt',u.updated);location.reload();return}
   if(changed>sync)pushNow()}catch(e){if(e.status===401)signOut(true)}}
-function signOut(expired){['token','acct','syncAt','changedAt'].forEach(S.del);SYNC_KEYS.forEach(S.del);['profile','preName'].forEach(S.del);if(expired)try{sessionStorage.setItem('fm_expired','1')}catch(e){}location.reload()}
+function signOut(expired){['token','acct','syncAt','changedAt','bill'].forEach(S.del);SYNC_KEYS.forEach(S.del);['profile','preName'].forEach(S.del);if(expired)try{sessionStorage.setItem('fm_expired','1')}catch(e){}location.reload()}
 async function safeSignOut(btn){if(btn){btn.disabled=true;btn.textContent='Saving…'}clearTimeout(pushT);
  // pehle sab kuch account me save, tabhi sign out (warna is phone ka naya data kho jaata)
  const ok=await pushNow();if(ok){signOut();return}
