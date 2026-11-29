@@ -640,6 +640,61 @@ body.lp-hero{background:var(--paper)!important;color:#1C211D}html:has(body.lp-he
 .plan-opt.on{box-shadow:inset 0 0 0 2px var(--pri);background:var(--pri2)}
 .plan-opt b{display:block;font-size:22px;font-variant-numeric:tabular-nums}.plan-opt span{display:block;font-size:13px;color:var(--mut)}
 .plan-opt i{position:absolute;top:-9px;right:10px;font-style:normal;font-size:11px;font-weight:700;background:#C9860F;color:#fff;padding:3px 8px;border-radius:999px}
+
+/* ---- in-app polish ---- */
+.chip.on{background:var(--pri);color:var(--pri-ink);border-color:var(--pri)}
+nav.bottom button.log.on .ic svg,nav.bottom button.log .ic svg{color:var(--pri-ink)!important}
+.daypill{position:relative;display:inline-flex;align-items:center;gap:6px;height:38px;padding:0 12px 0 14px;border-radius:999px;background:var(--card);box-shadow:inset 0 0 0 1px var(--line2);font-size:14px;font-weight:600;color:var(--ink);cursor:pointer;white-space:nowrap}
+.daypill input{position:absolute;inset:0;opacity:0;width:100%;height:100%;cursor:pointer;border:0;padding:0}
+.daypill svg{color:var(--mut)}
+body.onb .top-r{visibility:hidden}
+.ob-lbl{font-size:12.5px;color:var(--mut);margin:8px 0 2px;letter-spacing:.02em}
+/* auth */
+.auth{display:grid;grid-template-columns:1fr;gap:0;align-items:stretch;max-width:1040px;margin:0 auto;min-height:calc(100vh - 40px);padding:20px 0}
+.auth-hero{position:relative;border-radius:26px;overflow:hidden;min-height:200px;background:#2b3a2c}
+.auth-hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 30%}
+.auth-hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(14,12,8,.05),rgba(14,12,8,.75))}
+.auth-hero-t{position:absolute;z-index:1;left:22px;right:22px;bottom:20px;color:#fff}
+.auth-eye{font-size:12px;letter-spacing:.14em;text-transform:uppercase;font-weight:600;opacity:.85}
+.auth-q{font-family:var(--serif);font-size:clamp(26px,3.2vw,40px);line-height:1.05;margin-top:6px}.auth-q em{color:#F3D58E;font-weight:300}
+.auth-hero ul{list-style:none;padding:0;margin:14px 0 0;display:none;gap:8px}.auth-hero li{font-size:14.5px;opacity:.92;padding-left:22px;position:relative}.auth-hero li::before{content:"✓";position:absolute;left:0;color:#F3D58E;font-weight:700}
+.auth-card{margin:-34px auto 0;position:relative;z-index:2;align-self:start}
+@media(min-width:900px){.auth{grid-template-columns:1.05fr 1fr;gap:28px;align-items:center}.auth-hero{min-height:620px;height:100%}.auth-hero ul{display:grid}.auth-card{margin:0;align-self:center}}
+@media(max-width:899px){.auth{padding-top:8px}.auth-hero{min-height:220px;margin:0 2px}}
+/* mentor */
+.m-card{display:flex;flex-direction:column;min-height:calc(100vh - 190px);padding:0;overflow:hidden}
+.m-head{display:flex;align-items:center;gap:12px;padding:16px 18px;border-bottom:1px solid var(--line)}
+.m-head h2{font-family:var(--serif);font-weight:500;font-size:22px;margin:0}
+.m-av{flex:0 0 42px;height:42px;border-radius:14px;display:grid;place-items:center;background:var(--pri);color:var(--pri-ink)}
+.m-av.think{animation:mPulse 1s ease-in-out infinite}@keyframes mPulse{50%{transform:scale(.92);opacity:.8}}
+#v-mentor .chat{flex:1;overflow-y:auto;padding:16px 16px 8px;max-height:none;min-height:240px;display:flex;flex-direction:column;gap:10px}
+#v-mentor .msg{max-width:86%;padding:11px 14px;border-radius:18px;line-height:1.5;font-size:15px;margin:0}
+#v-mentor .msg.u{align-self:flex-end;background:var(--pri);color:var(--pri-ink);border-bottom-right-radius:6px}
+#v-mentor .msg.a{align-self:flex-start;background:var(--card2);box-shadow:inset 0 0 0 1px var(--line);border-bottom-left-radius:6px}
+#v-mentor .msg.a p{margin:0 0 8px}#v-mentor .msg.a p:last-child{margin:0}#v-mentor .msg.a ul{margin:4px 0 8px;padding-left:18px}#v-mentor .msg.a li{margin:3px 0}
+.msg.typing{display:flex;gap:5px;align-items:center;padding:14px 16px!important}.msg.typing i{width:7px;height:7px;border-radius:50%;background:var(--mut);animation:tdot 1.2s infinite}.msg.typing i:nth-child(2){animation-delay:.15s}.msg.typing i:nth-child(3){animation-delay:.3s}
+@keyframes tdot{0%,60%,100%{opacity:.25;transform:none}30%{opacity:1;transform:translateY(-3px)}}
+.m-empty{margin:auto;max-width:340px;text-align:center;display:flex;flex-direction:column;gap:6px;padding:20px}.m-empty b{font-family:var(--serif);font-size:24px;font-weight:500}.m-empty span{color:var(--mut);font-size:14.5px;line-height:1.5}
+.m-sugg{display:flex;gap:8px;overflow-x:auto;padding:4px 16px 10px;scrollbar-width:none}.m-sugg::-webkit-scrollbar{display:none}
+.m-sugg .chip{flex:0 0 auto;white-space:nowrap;background:var(--card);box-shadow:inset 0 0 0 1px var(--line2);border:0}
+#v-mentor .chatbar{padding:10px 12px 12px;border-top:1px solid var(--line);margin:0}
+#v-mentor .chatbar textarea{border-radius:22px;min-height:46px;resize:none}
+#v-mentor .chatbar .btn{border-radius:50%;width:46px;height:46px;min-height:0;padding:0;font-size:0}
+#v-mentor .chatbar .btn::after{content:"";width:18px;height:18px;background:currentColor;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12h14M13 6l6 6-6 6'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12h14M13 6l6 6-6 6'/%3E%3C/svg%3E") center/contain no-repeat;display:block}
+#v-mentor .err{padding:0 16px 10px}
+@media(min-width:1000px){.m-card{min-height:calc(100vh - 140px)}}
+/* welcome + confetti */
+.welcome-card{background:linear-gradient(135deg,var(--pri2),transparent 70%),var(--card)}
+.wc-h{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}.wc-h h2{font-family:var(--serif);font-weight:400;font-size:24px;margin:4px 0 0}
+.wc-x{border:0;background:var(--card2);color:var(--mut);width:32px;height:32px;border-radius:50%;cursor:pointer;flex:0 0 auto}
+.wc-steps{list-style:none;counter-reset:w;padding:0;margin:16px 0;display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}
+.wc-steps li{counter-increment:w;position:relative;padding-left:38px}.wc-steps li::before{content:counter(w);position:absolute;left:0;top:0;width:28px;height:28px;border-radius:50%;background:var(--pri);color:var(--pri-ink);display:grid;place-items:center;font-weight:700;font-size:13px}
+.wc-steps b{display:block}.wc-steps span{font-size:13.5px;color:var(--mut)}
+.welcome-card .btn{width:auto}
+.confetti{position:fixed;inset:0;pointer-events:none;z-index:200}
+.auth{width:100%;place-items:stretch}
+@media(max-width:560px){.c-tip .tip>.btn{display:none}}
+@media(max-width:899px){.auth-hero{min-height:250px}.auth-hero-t{bottom:48px}.auth-card{margin-top:-28px}}
 </style>
 <script>try{const t=localStorage.getItem('fm_theme');if(t)document.documentElement.dataset.theme=JSON.parse(t)}catch(e){}</script>
 </head>
@@ -647,13 +702,18 @@ body.lp-hero{background:var(--paper)!important;color:#1C211D}html:has(body.lp-he
 <a class="skip" href="#main">Skip to content</a>
 <div class="top">
   <button class="logo" id="logoHome" type="button" aria-label="FitMentor home"><i><b>F</b></i><div><h1>FitMentor</h1><div class="tiny muted" id="hello">Your diet + gym mentor</div></div></button>
-  <div class="top-r"><input type="date" id="day" aria-label="Date"><button class="acct-btn" id="acctBtn" type="button" aria-label="Account"></button></div>
+  <div class="top-r"><label class="daypill" title="Change day"><span id="dayTxt">Today</span><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg><input type="date" id="day" aria-label="Change day"></label><button class="acct-btn" id="acctBtn" type="button" aria-label="Account"></button></div>
 </div>
 <main id="main">
 
 <!-- ============ SIGN IN ============ -->
 <section class="view" id="v-auth" aria-label="Sign in">
  <div class="auth">
+  <div class="auth-hero" aria-hidden="true">
+   <img src="https://images.pexels.com/videos/32620160/active-lifestyle-athletic-woman-cardio-exercise-exercise-in-nature-32620160.jpeg?auto=compress&cs=tinysrgb&w=1100" alt="" loading="lazy">
+   <div class="auth-hero-t"><div class="auth-eye">FitMentor</div><div class="auth-q">Your food. Your body.<br><em>A plan that finally fits.</em></div>
+   <ul><li>7-day Indian diet chart made for you</li><li>AI mentor that knows your day</li><li>7 days of Pro free · no card</li></ul></div>
+  </div>
   <div class="card auth-card">
    <button class="auth-x" id="authTopBack" type="button" aria-label="Back to home">← Home</button>
    <div class="logo-lg"><i><b>F</b></i></div>
@@ -977,7 +1037,7 @@ body.lp-hero{background:var(--paper)!important;color:#1C211D}html:has(body.lp-he
 
 <section class="view" id="v-onb">
   <div class="card">
-    <div class="steps" id="obSteps"></div>
+    <div class="steps" id="obSteps" aria-hidden="true"></div><div class="ob-lbl" id="obStepLbl"></div>
     <div id="obBody"></div>
     <div class="row" style="margin-top:16px">
       <button class="btn ghost" id="obBack">Back</button>
@@ -991,6 +1051,7 @@ body.lp-hero{background:var(--paper)!important;color:#1C211D}html:has(body.lp-he
 <section class="view" id="v-home">
  <div class="dash">
   <div class="card c-full trial-bar hide" id="trialBar"></div>
+  <div class="card c-full welcome-card hide" id="welcomeCard"></div>
   <div class="card c-hero">
    <div class="welcome">
     <div><div class="eyebrow" id="hDate">Today</div><h2 id="hWelcome">Welcome back</h2></div>
@@ -1084,13 +1145,10 @@ body.lp-hero{background:var(--paper)!important;color:#1C211D}html:has(body.lp-he
 
 <!-- ============ MENTOR ============ -->
 <section class="view" id="v-mentor">
-  <div class="card">
-    <div class="orbrow"><div class="orb" id="orb" aria-hidden="true"></div><div><h2 style="margin:0 0 4px">Your AI mentor</h2>
-    <div class="small muted">Answers use your profile, today’s food and your last 7 days. It is not a substitute for a doctor.</div></div></div>
-    <div class="chips" id="sugg" style="margin-top:10px"></div>
-  </div>
-  <div class="card">
+  <div class="card m-card">
+    <div class="m-head"><div class="m-av" id="orb" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.8 4.7L18.5 9.5l-4.7 1.8L12 16l-1.8-4.7L5.5 9.5l4.7-1.8z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/></svg></div><div><h2>Your AI mentor</h2><div class="tiny muted">Knows your profile, today’s food and your last 7 days · not a doctor</div></div></div>
     <div class="chat" id="chat"></div>
+    <div class="m-sugg" id="sugg"></div>
     <div class="chatbar"><textarea id="chatIn" placeholder="Ask anything… e.g. 'what should I eat tonight?'"></textarea><button class="btn" id="chatSend" style="flex:0 0 auto">Send</button></div>
     <div class="err" id="chatErr"></div>
   </div>
@@ -1122,7 +1180,7 @@ body.lp-hero{background:var(--paper)!important;color:#1C211D}html:has(body.lp-he
     <button class="btn sec" id="mSave">Save measurements</button>
     <div id="measHist" style="margin-top:10px"></div>
   </div>
-  <div class="card"><h2>Consistency, last 4 weeks</h2><div class="small muted">Lime = a day you logged food. Cyan ring = a workout.</div><div id="consist"></div></div>
+  <div class="card"><h2>Consistency, last 4 weeks</h2><div class="small muted">Filled = a day you logged food. Ring = a workout day.</div><div id="consist"></div></div>
   <div class="card"><h2>Milestones</h2><div id="miles"></div></div>
 </section>
 
@@ -2129,6 +2187,7 @@ const SAFETY_RULES=`Rules: You are FitMentor, a friendly diet and gym mentor for
 // ================= navigation =================
 const MAIN=['home','mentor','log','progress','more'];
 function go(v,pop){
+ if(v!=='onb')document.body.classList.remove('onb');
  if(PRO_VIEWS[v]&&P&&!proOK()){proFrom=v;v='pro'}
  {const md=document.getElementById('modal');if(md)md.classList.remove('on')}
  if(!P&&v!=='onb'&&v!=='hero'&&v!=='auth'&&v!=='learn'){startOnb();return}
@@ -2140,7 +2199,9 @@ function go(v,pop){
  collectFigs();window.scrollTo({top:0,behavior:'smooth'});
 }
 document.querySelectorAll('nav.bottom button').forEach(b=>b.onclick=()=>go(b.dataset.v));
-$('day').addEventListener('change',()=>{const v=document.querySelector('.view.on');if(v)go(v.id.slice(2))});
+function paintDay(){const d=$('day').value||today(),t=$('dayTxt');if(!t)return;if(d===today())t.textContent='Today';else{const y=new Date(today()+'T12:00');y.setDate(y.getDate()-1);t.textContent=d===y.toISOString().slice(0,10)?'Yesterday':new Date(d+'T12:00').toLocaleDateString('en-IN',{day:'numeric',month:'short'})}}
+$('day').addEventListener('change',()=>{paintDay();const v=document.querySelector('.view.on');if(v)go(v.id.slice(2))});paintDay();
+document.querySelector('.daypill').addEventListener('click',e=>{const i=$('day');if(e.target!==i&&i.showPicker){e.preventDefault();try{i.showPicker()}catch(x){i.focus()}}});
 
 // ================= ONBOARDING =================
 let ob={},obStep=0;
@@ -2175,6 +2236,7 @@ function chipGroup(id,items,selected){return `<div class="chips" id="${id}">${it
 function addBox(id,ph){return `<div class="row" style="margin-top:8px"><input id="${id}" placeholder="${ph}" maxlength="40"><button class="btn sec" data-add="${id}" style="flex:0 0 auto">+ Add</button></div>`}
 function customChips(arr,key){return arr.length?`<div class="chips" style="margin-top:8px">${arr.map((t,i)=>`<button class="chip on" data-rmc="${key}" data-i="${i}" aria-label="Remove ${esc(t)}">${esc(t)} ✕</button>`).join('')}</div>`:''}
 function renderOnb(){
+ document.body.classList.add('onb');{const sl=$('obStepLbl');if(sl)sl.textContent=`Step ${obStep+1} of ${OBN} · ${OB_TITLES[obStep]}`}
  $('obSteps').innerHTML=Array.from({length:OBN},(_,i)=>`<i class="${i<=obStep?'on':''}" title="${OB_TITLES[i]}"></i>`).join('');
  const B=$('obBody');let h='';
  if(obStep===0){h=`<h2>Hello! First, tell us what you eat.</h2><div class="small muted">Your food, protein and diet chart will be based on this.</div><div class="row" style="margin-top:12px" id="o_diet">${[['vg','🌱 Vegan','No dairy, eggs or meat'],['v','🥦 Vegetarian','Dal, paneer, curd, vegetables'],['e','🥚 Eggetarian','Veg + eggs'],['n','🍗 Non-veg','Veg + eggs + chicken, fish']].map(([k,t,d])=>`<button class="opt ${ob.diet===k?'on':''}" data-k="${k}"><b>${t}</b><span class="small muted">${d}</span></button>`).join('')}</div><div class="err" id="e_diet"></div>${field('name','Your name (shown on the chart, optional)','text',ob.name,'maxlength="40" autocomplete="name"')}`}
@@ -2282,7 +2344,8 @@ function renderHome(){
   :`<div class="tm-num"><span class="tm-k">${fmt(Math.abs(left))}</span><span class="tm-u">${left>=0?'kcal left today':'kcal over today'}</span></div><div class="tm-eq">${fmt(t.kcal)} goal <span>−</span> ${fmt(T.k)} eaten <span>=</span> <b>${left>=0?fmt(left)+' left':fmt(-left)+' over'}</b></div><div class="tm-bar"><i style="width:0;background:${T.k>t.kcal*1.05?'var(--fat)':'var(--pri)'}" data-w="${Math.min(100,t.kcal?T.k/t.kcal*100:0)}"></i></div>`)
   +`<div class="tm-mac">${pbar('Protein',T.p,t.p,'var(--pro)',' g')}${pbar('Carbs',T.c,t.c,'var(--carb)',' g')}${pbar('Fat',T.f,t.f,'var(--fat)',' g')}</div>`;
  requestAnimationFrame(()=>requestAnimationFrame(()=>$('todayMain').querySelectorAll('[data-w]').forEach(b=>b.style.width=b.dataset.w+'%')));
- renderNextMeal();paintTrialBar();
+ renderNextMeal();paintTrialBar();paintWelcome();
+ if(isT&&!t.noCal&&T.p>=t.p&&t.p>0&&!L.pGoal){L.pGoal=1;saveLog();setTimeout(()=>celebrate('Protein goal reached today 💪'),400)}
  $('hWater').textContent=`${L.water} / ${glasses}`;$('glassViz').innerHTML=glassSVG(L.water/glasses,'gv');
  $('hSteps').textContent=fmt(L.steps);$('stepBar').style.width=Math.min(100,L.steps/t.steps*100)+'%';$('hStepIn').value='';
  const st=streak();$('hStreak').textContent=st+(st===1?' day':' days');
@@ -2310,7 +2373,12 @@ function renderNextMeal(){const box=$('nextMeal');if(!box)return;if(!proOK()){bo
  box.innerHTML=`<div class="nm-h"><div><div class="eyebrow">${isT?'Next on your plan':'From your plan'} · ${esc(m.time||'')}</div><h2 class="nm-t">${esc(m.name)}</h2></div>${nc?'':`<div class="nm-k"><b>${fmt(mt.k)}</b><span>kcal</span><i>${r0(mt.p)} g protein</i></div>`}</div>
  <ul class="nm-list">${m.items.map(it=>{const x=EN.BY[it.id],v=EN.nut(it.id,it.q),[nm,alt]=fName(x.n);return `<li><div><b>${esc(nm)}</b><span>${esc(EN.qtyText(it.id,it.q))}${alt?' · '+esc(alt):''}</span></div>${nc?'':`<i>${r0(v.k)}</i>`}</li>`}).join('')}</ul>
  <div class="nm-act">${isT?`<button class="btn sm" id="nmLog">I ate this — log it</button>`:''}<button class="btn ghost sm" onclick="go('chart')">Full chart →</button></div>${later.length?`<div class="nm-later">Later: ${later.map(x=>`<span>${esc(x.name)} <i>${esc(x.time||'')}</i></span>`).join('')}</div>`:''}`;
- const b=$('nmLog');if(b)b.onclick=()=>{const map={early:'Breakfast',bf:'Breakfast',mid:'Snacks',lunch:'Lunch',eve:'Snacks',din:'Dinner',post:'Dinner'};m.items.forEach(it=>{const x=EN.BY[it.id],v=EN.nut(it.id,it.q);if(v.k<5)return;dayLog(today()).food.push({n:x.n,lbl:EN.qtyText(it.id,it.q),k:r0(v.k),p:r1(v.p),c:r1(v.c),f:r1(v.f),src:'est',m:map[m.slot]||'Snacks',plan:m.slot})});saveLog();toast(`${m.name} logged`);renderHome()}}
+ const b=$('nmLog');if(b)b.onclick=()=>{const map={early:'Breakfast',bf:'Breakfast',mid:'Snacks',lunch:'Lunch',eve:'Snacks',din:'Dinner',post:'Dinner'};m.items.forEach(it=>{const x=EN.BY[it.id],v=EN.nut(it.id,it.q);if(v.k<5)return;dayLog(today()).food.push({n:x.n,lbl:EN.qtyText(it.id,it.q),k:r0(v.k),p:r1(v.p),c:r1(v.c),f:r1(v.f),src:'est',m:map[m.slot]||'Snacks',plan:m.slot})});saveLog();celebrate(`${m.name} logged — nice!`);renderHome()}}
+function paintWelcome(){const w=$('welcomeCard');if(!w)return;if(S.get('welcomed',0)){w.classList.add('hide');return}w.classList.remove('hide');
+ w.innerHTML=`<div class="wc-h"><div><div class="eyebrow">Welcome${P&&P.name?', '+esc(P.name):''}</div><h2>Your plan is ready. Here’s how to use it.</h2></div><button class="wc-x" id="wcX" aria-label="Close">✕</button></div>
+ <ol class="wc-steps"><li><b>See what to eat</b><span>“Next on your plan” shows your next meal with exact portions.</span></li><li><b>Log in one tap</b><span>Ate it? Tap “I ate this”. Ate something else? Use + Log.</span></li><li><b>Ask your mentor</b><span>Cravings, eating out, a workout — ask anytime.</span></li></ol>
+ <button class="btn sm" id="wcGo">Got it — let’s start</button>`;const close=()=>{S.set('welcomed',1);w.classList.add('hide')};$('wcX').onclick=close;$('wcGo').onclick=close}
+function celebrate(msg){if(msg)toast(msg);if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;const c=document.createElement('canvas');c.className='confetti';c.width=innerWidth;c.height=innerHeight;document.body.appendChild(c);const x=c.getContext('2d'),cols=['#1F5D46','#C9860F','#E8B54D','#8FD3AE','#C4532E','#F3D58E'],P2=[];for(let i=0;i<90;i++)P2.push({x:innerWidth/2+(Math.random()-.5)*120,y:innerHeight*.35,vx:(Math.random()-.5)*9,vy:-Math.random()*9-4,s:Math.random()*6+4,r:Math.random()*6,vr:(Math.random()-.5)*.3,c:cols[i%cols.length]});let f=0;(function tick(){x.clearRect(0,0,c.width,c.height);P2.forEach(p=>{p.vy+=.28;p.x+=p.vx;p.y+=p.vy;p.r+=p.vr;x.save();x.translate(p.x,p.y);x.rotate(p.r);x.fillStyle=p.c;x.fillRect(-p.s/2,-p.s/4,p.s,p.s/2);x.restore()});if(++f<110)requestAnimationFrame(tick);else c.remove()})()}
 function renderPlate(){const L=dayLog();$('plateViz').innerHTML=plateSVG(L);$('mealPanel').innerHTML=mealPanel(L);$('plateViz').querySelectorAll('[data-meal]').forEach(p=>{const pick=()=>{plateSel=plateSel===p.dataset.meal?null:p.dataset.meal;renderPlate()};p.onclick=pick;p.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();pick()}}});const pa=$('plateAll');if(pa)pa.onclick=()=>{plateSel=null;renderPlate()}}
 $('scoreBtn').onclick=scoreSheet;
 function insight(){
@@ -2450,7 +2518,8 @@ function renderRecent(){const it=recentItems();$('recentList').innerHTML=it.leng
 let chat=S.get('chat',[]);
 const SUGG=['What should I eat tonight?','How can I increase my protein?','My weight hasn’t moved for 2 weeks, what should I do?','Give me a 20 min home workout','Party tonight — what should I keep in mind?'];
 function renderMentor(){$('sugg').innerHTML=SUGG.map(s=>`<button class="chip">${s}</button>`).join('');$('sugg').querySelectorAll('.chip').forEach(b=>b.onclick=()=>{$('chatIn').value=b.textContent;sendChat()});drawChat();if(!AI)$('chatErr').textContent=AI_OFF}
-function drawChat(){$('chat').innerHTML=chat.length?chat.map(m=>`<div class="msg ${m.role==='user'?'u':'a'}">${esc(m.content)}</div>`).join(''):'<div class="empty"><div class="e">💬</div>Pick a question above or type your own.</div>'}
+function mdLite(t){const lines=esc(t).split(/\n/);let out='',inL=false;for(let l of lines){l=l.replace(/\*\*(.+?)\*\*/g,'<b>$1</b>').replace(/(^|[^*])\*(?!\s)(.+?)\*(?!\*)/g,'$1<i>$2</i>');const li=l.match(/^\s*(?:[-*•]|\d+[.)])\s+(.*)/);if(li){if(!inL){out+='<ul>';inL=true}out+='<li>'+li[1]+'</li>'}else{if(inL){out+='</ul>';inL=false}out+=l.trim()?'<p>'+l+'</p>':''}}if(inL)out+='</ul>';return out}
+function drawChat(){const c=$('chat');c.innerHTML=chat.length?chat.map(m=>m.role==='user'?`<div class="msg u">${esc(m.content)}</div>`:m.content==='…'?`<div class="msg a typing" aria-label="Mentor is typing"><i></i><i></i><i></i></div>`:`<div class="msg a">${mdLite(m.content)}</div>`).join(''):`<div class="m-empty"><b>Hi${P&&P.name?' '+esc(P.name):''}! 👋</b><span>I know your plan, what you ate today and your goal. Ask me anything — food, workouts, cravings, eating out.</span></div>`;c.scrollTop=c.scrollHeight}
 async function sendChat(){const q=$('chatIn').value.trim();if(!q)return;if(!AI){$('chatErr').textContent=AI_OFF;return}$('chatErr').textContent='';$('chatIn').value='';
  chat.push({role:'user',content:q});chat.push({role:'assistant',content:'…'});drawChat();$('chatSend').disabled=true;$('orb').classList.add('think');
  const T=totals(),L=dayLog(),s=weekStats();
@@ -2554,7 +2623,7 @@ function loadRzp(){return new Promise((ok,no)=>{if(window.Razorpay)return ok();c
 async function buyPro(plan,btn){const err=$('proErr');err.textContent='';btn.disabled=true;const t0=btn.textContent;btn.textContent='Opening payment…';
  try{await loadRzp();const o=await api('/api/billing/order',{method:'POST',body:JSON.stringify({plan})},60000);
   const rz=new Razorpay({key:o.key_id,amount:o.amount,currency:'INR',order_id:o.order_id,name:'FitMentor',description:o.name,prefill:{email:o.email||'',name:o.user_name||''},theme:{color:'#1F5D46'},
-   handler:async resp=>{btn.textContent='Confirming…';try{const v=await api('/api/billing/verify',{method:'POST',body:JSON.stringify(resp)},60000);setBill(v.billing);toast('Payment received — welcome to Pro!');proFrom=null;renderPro()}catch(e){err.textContent=e.message||'We could not confirm the payment. If money was taken, Pro will be added within a few minutes.';setTimeout(fetchBill,60000)}finally{btn.disabled=false;btn.textContent=t0}},
+   handler:async resp=>{btn.textContent='Confirming…';try{const v=await api('/api/billing/verify',{method:'POST',body:JSON.stringify(resp)},60000);setBill(v.billing);celebrate('Payment received — welcome to Pro! 🎉');proFrom=null;renderPro()}catch(e){err.textContent=e.message||'We could not confirm the payment. If money was taken, Pro will be added within a few minutes.';setTimeout(fetchBill,60000)}finally{btn.disabled=false;btn.textContent=t0}},
    modal:{ondismiss:()=>{btn.disabled=false;btn.textContent=t0}}});
   rz.on('payment.failed',r=>{err.textContent='Payment failed: '+((r.error&&r.error.description)||'please try again.')});rz.open()}
  catch(e){err.textContent=e.message==='load'?'Couldn’t load the payment window. Check your internet and try again.':(e.message||'Could not start payment.');btn.disabled=false;btn.textContent=t0}}
