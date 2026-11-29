@@ -53,6 +53,18 @@ BREVO_API_KEY = os.environ.get("BREVO_API_KEY", "").strip()
 MAIL_FROM = os.environ.get("MAIL_FROM", "").strip()            # Brevo me verify kiya hua sender email
 EMAIL_OTP = bool(BREVO_API_KEY and MAIL_FROM)
 
+# Payments (Razorpay). Jab tak ye keys Render me nahi daali, app poori free chalti hai (koi paywall nahi).
+RZP_KEY_ID = os.environ.get("RAZORPAY_KEY_ID", "").strip()
+RZP_KEY_SECRET = os.environ.get("RAZORPAY_KEY_SECRET", "").strip()
+RZP_WEBHOOK_SECRET = os.environ.get("RAZORPAY_WEBHOOK_SECRET", "").strip()
+PAYWALL = bool(RZP_KEY_ID and RZP_KEY_SECRET)
+TRIAL_DAYS = int(os.environ.get("TRIAL_DAYS", "7"))
+# paise me (100 paise = 1 rupaya)
+PLANS = {
+    "month": {"amount": int(os.environ.get("PRICE_MONTH_PAISE", "9900")), "days": 30, "label": "FitMentor Pro · 1 month"},
+    "year": {"amount": int(os.environ.get("PRICE_YEAR_PAISE", "79900")), "days": 365, "label": "FitMentor Pro · 1 year"},
+}
+
 # ---------- 2. Kaunse Claude models try karne hain (pehla na chale to agla) ----------
 def unique(items):
     out = []
@@ -169,6 +181,14 @@ def ai():
         return "", 204
     if not (GEMINI_KEY or TOKEN):
         return jsonify(error="AI is not set up on the server yet."), 503
+
+    # Paywall chalu ho to AI sirf trial / Pro users ke liye
+    if PAYWALL:
+        u = current_user()
+        if not u:
+            return jsonify(error="Create a free account to start your 7-day free trial.", code="login"), 401
+        if not billing_info(u)["active"]:
+            return jsonify(error="Your free trial has ended. Upgrade to Pro to keep using the AI mentor.", code="upgrade"), 402
 
     ip = (request.headers.get("X-Forwarded-For") or request.remote_addr or "").split(",")[0].strip()
     if over_limit(ip):
@@ -373,7 +393,7 @@ def current_user():
 
 def public_user(u):
     return {"email": u.get("email"), "name": u.get("name", ""), "google": bool(u.get("google_sub")),
-            "data": u.get("data") or {}, "updated": u.get("updated", 0)}
+            "data": u.get("data") or {}, "updated": u.get("updated", 0), "billing": billing_info(u)}
 
 # login attempts ki limit (password guess karne se rokne ke liye)
 _attempts = {}
@@ -512,7 +532,7 @@ def register():
     if EMAIL_OTP and not check_otp(email, "signup", b.get("otp", "")):
         return jsonify(error="Code is wrong or expired. Ask for a new code."), 400
     doc = {"email": email, "name": name, "pw": generate_password_hash(pw), "created": int(time.time()),
-           "verified": EMAIL_OTP, "data": {}, "updated": 0}
+           "trial_start": int(time.time()), "verified": EMAIL_OTP, "data": {}, "updated": 0}
     uid = col.insert_one(doc).inserted_id
     return jsonify(token=make_token(uid), user=public_user(doc))
 
@@ -559,7 +579,7 @@ def google_login():
                 upd["$unset"] = {"pw": ""}
             col.update_one({"_id": u["_id"]}, upd)
     else:
-        u = {"email": email, "name": info.get("given_name") or info.get("name", ""), "google_sub": sub, "verified": True, "created": int(time.time()), "data": {}, "updated": 0}
+        u = {"email": email, "name": info.get("given_name") or info.get("name", ""), "google_sub": sub, "verified": True, "created": int(time.time()), "trial_start": int(time.time()), "data": {}, "updated": 0}
         u["_id"] = col.insert_one(dict(u)).inserted_id
     return jsonify(token=make_token(u["_id"]), user=public_user(u))
 
@@ -591,6 +611,161 @@ def save_data():
     now = int(time.time() * 1000)
     users_col().update_one({"_id": u["_id"]}, {"$set": {"data": data, "updated": now}})
     return jsonify(ok=True, updated=now)
+
+
+# =====================================================================
+# 8. BILLING: 7 din free trial, phir Pro (₹99/mahina ya ₹799/saal) Razorpay se
+#    - payment ki pushti server par signature check karke hoti hai (browser par bharosa nahi)
+#    - webhook bhi same kaam karta hai (agar user payment ke baad tab band kar de)
+# =====================================================================
+DAY = 86400
+
+def billing_info(u):
+    """User ka plan: trial kab tak, Pro kab tak, aur abhi AI/Pro features chalu hain ya nahi."""
+    now = int(time.time())
+    ts = u.get("trial_start")
+    if PAYWALL and not ts and u.get("_id") is not None and users_col() is not None:
+        # purane users ka trial paywall chalu hone ke din se shuru
+        ts = now
+        users_col().update_one({"_id": u["_id"], "trial_start": {"$exists": False}}, {"$set": {"trial_start": ts}})
+    ts = ts or now
+    trial_end = ts + TRIAL_DAYS * DAY
+    pro_until = int(u.get("pro_until") or 0)
+    pro = pro_until > now
+    trial = now < trial_end
+    return {
+        "paywall": PAYWALL,
+        "active": (not PAYWALL) or pro or trial,
+        "pro": pro,
+        "pro_until": pro_until or None,
+        "trial": trial and not pro,
+        "trial_end": trial_end,
+        "trial_days_left": max(0, -(-(trial_end - now) // DAY)) if trial else 0,
+        "plans": {k: {"amount": v["amount"], "days": v["days"]} for k, v in PLANS.items()},
+        "key_id": RZP_KEY_ID or None,
+    }
+
+def rzp(method, path, **kw):
+    r = requests.request(method, "https://api.razorpay.com/v1" + path, auth=(RZP_KEY_ID, RZP_KEY_SECRET), timeout=20, **kw)
+    try:
+        data = r.json()
+    except ValueError:
+        data = {}
+    if not r.ok:
+        print("Razorpay error:", r.status_code, str(data)[:300], flush=True)
+        raise RuntimeError("razorpay")
+    return data
+
+def payments_col():
+    col = users_col()
+    if col is None:
+        return None
+    p = col.database["payments"]
+    p.create_index("payment_id", unique=True)
+    return p
+
+def grant_pro(user_id, plan, payment_id, order_id, amount):
+    """Payment ek hi baar gine (payment_id unique). Pro ki tareekh aage badhao."""
+    from bson import ObjectId
+    from pymongo.errors import DuplicateKeyError
+    days = PLANS[plan]["days"]
+    try:
+        payments_col().insert_one({"payment_id": payment_id, "order_id": order_id, "user": ObjectId(str(user_id)),
+                                   "plan": plan, "amount": amount, "at": int(time.time())})
+    except DuplicateKeyError:
+        return False  # pehle hi gin liya
+    col = users_col()
+    u = col.find_one({"_id": ObjectId(str(user_id))})
+    if not u:
+        return False
+    start = max(int(time.time()), int(u.get("pro_until") or 0))
+    col.update_one({"_id": u["_id"]}, {"$set": {"pro_until": start + days * DAY, "plan": plan}})
+    return True
+
+@app.get("/api/billing/status")
+def billing_status():
+    u = current_user()
+    if not u:
+        return jsonify(billing={"paywall": PAYWALL, "active": not PAYWALL, "pro": False, "trial": False,
+                                "plans": {k: {"amount": v["amount"], "days": v["days"]} for k, v in PLANS.items()},
+                                "key_id": RZP_KEY_ID or None, "guest": True})
+    return jsonify(billing=billing_info(u))
+
+@app.route("/api/billing/order", methods=["POST", "OPTIONS"])
+def billing_order():
+    if request.method == "OPTIONS":
+        return "", 204
+    if not PAYWALL:
+        return jsonify(error="Payments are not set up yet."), 503
+    u = current_user()
+    if not u:
+        return jsonify(error="Please sign in first."), 401
+    plan = (request.get_json(silent=True) or {}).get("plan")
+    if plan not in PLANS:
+        return jsonify(error="Unknown plan."), 400
+    if too_many("order:" + str(u["_id"]), 15, 3600):
+        return jsonify(error="Too many attempts. Try again later."), 429
+    try:
+        o = rzp("POST", "/orders", json={"amount": PLANS[plan]["amount"], "currency": "INR",
+                                          "receipt": f"fm_{str(u['_id'])[-8:]}_{int(time.time())}",
+                                          "notes": {"user": str(u["_id"]), "plan": plan}})
+    except Exception:
+        return jsonify(error="Could not start payment. Please try again."), 502
+    return jsonify(order_id=o["id"], amount=o["amount"], currency="INR", key_id=RZP_KEY_ID,
+                   name=PLANS[plan]["label"], email=u.get("email"), user_name=u.get("name", ""))
+
+@app.route("/api/billing/verify", methods=["POST", "OPTIONS"])
+def billing_verify():
+    if request.method == "OPTIONS":
+        return "", 204
+    if not PAYWALL:
+        return jsonify(error="Payments are not set up yet."), 503
+    u = current_user()
+    if not u:
+        return jsonify(error="Please sign in first."), 401
+    b = request.get_json(silent=True) or {}
+    oid, pid, sig = str(b.get("razorpay_order_id", "")), str(b.get("razorpay_payment_id", "")), str(b.get("razorpay_signature", ""))
+    good = hmac.new(RZP_KEY_SECRET.encode(), f"{oid}|{pid}".encode(), hashlib.sha256).hexdigest()
+    if not (oid and pid and hmac.compare_digest(good, sig)):
+        return jsonify(error="Payment could not be verified."), 400
+    try:
+        o = rzp("GET", f"/orders/{oid}")
+    except Exception:
+        return jsonify(error="Could not confirm payment. If money was taken, it will be added in a few minutes."), 502
+    notes = o.get("notes") or {}
+    plan = notes.get("plan")
+    if notes.get("user") != str(u["_id"]) or plan not in PLANS or int(o.get("amount", 0)) != PLANS[plan]["amount"]:
+        return jsonify(error="Payment details do not match."), 400
+    grant_pro(u["_id"], plan, pid, oid, o.get("amount"))
+    return jsonify(billing=billing_info(users_col().find_one({"_id": u["_id"]})))
+
+@app.route("/api/billing/webhook", methods=["POST"])
+def billing_webhook():
+    """Razorpay webhook (order.paid). Dashboard me URL: https://fitnessdiet-ai.onrender.com/api/billing/webhook"""
+    if not (PAYWALL and RZP_WEBHOOK_SECRET):
+        return "", 204
+    raw = request.get_data()
+    good = hmac.new(RZP_WEBHOOK_SECRET.encode(), raw, hashlib.sha256).hexdigest()
+    if not hmac.compare_digest(good, request.headers.get("X-Razorpay-Signature", "")):
+        return jsonify(error="bad signature"), 400
+    ev = request.get_json(silent=True) or {}
+    if ev.get("event") in ("order.paid", "payment.captured"):
+        pay = (((ev.get("payload") or {}).get("payment") or {}).get("entity")) or {}
+        order = (((ev.get("payload") or {}).get("order") or {}).get("entity")) or {}
+        oid = pay.get("order_id") or order.get("id")
+        notes = order.get("notes") or pay.get("notes") or {}
+        if not notes.get("user") and oid:
+            try:
+                notes = rzp("GET", f"/orders/{oid}").get("notes") or {}
+            except Exception:
+                notes = {}
+        plan, uid = notes.get("plan"), notes.get("user")
+        if plan in PLANS and uid and pay.get("id") and int(pay.get("amount", 0)) == PLANS[plan]["amount"]:
+            try:
+                grant_pro(uid, plan, pay["id"], oid, pay.get("amount"))
+            except Exception as e:
+                print("webhook grant error:", e, flush=True)
+    return jsonify(ok=True)
 
 
 # local test ke liye: python app.py   (Render par gunicorn chalata hai)
