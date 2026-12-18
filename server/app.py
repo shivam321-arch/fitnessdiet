@@ -768,6 +768,240 @@ def billing_webhook():
     return jsonify(ok=True)
 
 
+
+# =====================================================================
+# 9. PAANI KE REMINDER (web push notifications) — bilkul free
+#    - phone/browser ek "subscription" deta hai, hum MongoDB me rakhte hain
+#    - har kuch minute me server dekhta hai kiska time ho gaya, aur notification bhejta hai
+#    - VAPID keys server khud ek baar bana ke MongoDB me rakh leta hai (Render me kuch daalna nahi padta)
+#    - sirf jaani-maani push services ko bhejte hain (Google, Mozilla, Apple, Microsoft)
+# =====================================================================
+import json
+import threading
+from urllib.parse import urlparse
+
+PUSH_HOSTS = re.compile(r"(^|\.)(fcm\.googleapis\.com|android\.googleapis\.com|push\.services\.mozilla\.com|"
+                        r"push\.apple\.com|notify\.windows\.com)$")
+PUSH_CONTACT = os.environ.get("PUSH_CONTACT", "mailto:shriganeshfirst@gmail.com").strip()
+WATER_MSGS = [
+    ("💧 Paani ka time!", "Ek glass paani pi lo. Tap “Pi liya” to add it to today."),
+    ("💧 Thoda paani?", "A glass of water now keeps hunger and headaches away."),
+    ("💧 Hydration check", "Time for one glass. Small sips count too."),
+    ("💧 Glass bhar lo", "Ek glass paani — your body will thank you."),
+]
+_vapid = None
+_push = None
+_tick_lock = threading.Lock()
+_last_tick = 0.0
+_worker_started = False
+
+def push_col():
+    global _push
+    if _push is None and users_col() is not None:
+        _push = users_col().database["push"]
+        _push.create_index("endpoint", unique=True)
+        _push.create_index("next")
+    return _push
+
+def vapid():
+    """(Vapid object, public key) — pehli baar banti hai aur MongoDB me save hoti hai."""
+    global _vapid
+    if _vapid:
+        return _vapid
+    col = users_col()
+    if col is None:
+        return None
+    from py_vapid import Vapid01
+    from py_vapid.utils import b64urlencode
+    from cryptography.hazmat.primitives import serialization
+    cfg = col.database["config"]
+    doc = cfg.find_one({"_id": "vapid"})
+    if not doc:
+        v = Vapid01()
+        v.generate_keys()
+        pem = v.private_pem().decode()
+        try:
+            cfg.insert_one({"_id": "vapid", "pem": pem})
+        except Exception:
+            pass  # kisi aur worker ne pehle bana di
+        doc = cfg.find_one({"_id": "vapid"})
+    v = Vapid01.from_pem(doc["pem"].encode())
+    raw = v.public_key.public_bytes(serialization.Encoding.X962, serialization.PublicFormat.UncompressedPoint)
+    _vapid = (v, b64urlencode(raw))
+    return _vapid
+
+def clock_min(x, default):
+    try:
+        x = int(x)
+    except Exception:
+        return default
+    return max(0, min(24 * 60, x))
+
+def next_time(now, every, start, end, tz):
+    """Agla reminder kab: abhi + every minute, par sirf user ke start..end time ke beech (user ke local time me)."""
+    cand = now + every * 60
+    local = cand + tz * 60
+    day0 = local - (local % DAY)              # local aadhi raat (seconds)
+    m = (local - day0) // 60
+    if m < start:
+        return day0 + start * 60 - tz * 60
+    if m >= end:
+        return day0 + DAY + start * 60 - tz * 60
+    return cand
+
+def local_day(now, tz):
+    return time.strftime("%Y-%m-%d", time.gmtime(now + tz * 60))
+
+@app.get("/api/push/key")
+def push_key():
+    v = vapid()
+    if not v:
+        return jsonify(error="Reminders are not set up on the server yet."), 503
+    return jsonify(key=v[1])
+
+@app.route("/api/push/subscribe", methods=["POST", "OPTIONS"])
+def push_subscribe():
+    if request.method == "OPTIONS":
+        return "", 204
+    if push_col() is None:
+        return jsonify(error="Reminders are not set up on the server yet."), 503
+    if too_many("push:" + (request.headers.get("X-Forwarded-For", request.remote_addr) or ""), 20, 3600):
+        return jsonify(error="Too many tries. Please try later."), 429
+    b = request.get_json(silent=True) or {}
+    sub = b.get("sub") or {}
+    ep = str(sub.get("endpoint") or "")
+    keys = sub.get("keys") or {}
+    host = urlparse(ep).hostname or ""
+    if not ep.startswith("https://") or len(ep) > 1000 or not PUSH_HOSTS.search(host) \
+            or not isinstance(keys.get("p256dh"), str) or not isinstance(keys.get("auth"), str):
+        return jsonify(error="This browser's notification address is not supported."), 400
+    every = int(b.get("every") or 120)
+    if every not in (60, 90, 120, 180):
+        every = 120
+    start, end = clock_min(b.get("from"), 8 * 60), clock_min(b.get("to"), 21 * 60)
+    if end <= start:
+        start, end = 8 * 60, 21 * 60
+    tz = max(-720, min(840, int(b.get("tz") or 330)))
+    now = int(time.time())
+    doc = {"endpoint": ep, "keys": {"p256dh": keys["p256dh"][:200], "auth": keys["auth"][:100]},
+           "every": every, "from": start, "to": end, "tz": tz,
+           "next": next_time(now, every, start, end, tz), "updated": now, "fails": 0}
+    u = current_user()
+    if u:
+        doc["user"] = u["_id"]
+    push_col().update_one({"endpoint": ep}, {"$set": doc, "$setOnInsert": {"created": now}}, upsert=True)
+    return jsonify(ok=True, next=doc["next"])
+
+@app.route("/api/push/unsubscribe", methods=["POST", "OPTIONS"])
+def push_unsubscribe():
+    if request.method == "OPTIONS":
+        return "", 204
+    if push_col() is None:
+        return jsonify(ok=True)
+    ep = str((request.get_json(silent=True) or {}).get("endpoint") or "")
+    if ep:
+        push_col().delete_one({"endpoint": ep})
+    return jsonify(ok=True)
+
+@app.route("/api/push/done", methods=["POST", "OPTIONS"])
+def push_done():
+    """Aaj ka paani poora ho gaya — aaj aur reminder mat bhejo."""
+    if request.method == "OPTIONS":
+        return "", 204
+    b = request.get_json(silent=True) or {}
+    ep, day = str(b.get("endpoint") or ""), str(b.get("day") or "")
+    if push_col() is not None and ep and re.match(r"^\d{4}-\d{2}-\d{2}$", day):
+        push_col().update_one({"endpoint": ep}, {"$set": {"done_day": day}})
+    return jsonify(ok=True)
+
+@app.route("/api/push/test", methods=["POST", "OPTIONS"])
+def push_test():
+    if request.method == "OPTIONS":
+        return "", 204
+    ep = str((request.get_json(silent=True) or {}).get("endpoint") or "")
+    d = push_col().find_one({"endpoint": ep}) if (push_col() is not None and ep) else None
+    if not d:
+        return jsonify(error="Reminders are not on for this phone. Turn them on again."), 404
+    if too_many("pushtest:" + ep[-40:], 5, 3600):
+        return jsonify(error="Too many tests. Try again in an hour."), 429
+    if not send_push(d, "💧 Test: reminders work!", "You'll get water reminders at the times you chose."):
+        return jsonify(error="Couldn't reach this phone. Turn reminders off and on again."), 502
+    return jsonify(ok=True)
+
+def send_push(doc, title, body, tag="water"):
+    from pywebpush import webpush, WebPushException
+    v = vapid()
+    try:
+        webpush({"endpoint": doc["endpoint"], "keys": doc["keys"]},
+                data=json.dumps({"title": title, "body": body, "tag": tag, "url": "/#home"}),
+                vapid_private_key=v[0], vapid_claims={"sub": PUSH_CONTACT}, ttl=3600, timeout=10)
+        return True
+    except WebPushException as e:
+        code = getattr(getattr(e, "response", None), "status_code", 0)
+        if code in (404, 410):          # user ne permission hata di / subscription khatam
+            push_col().delete_one({"_id": doc["_id"]})
+        else:
+            push_col().update_one({"_id": doc["_id"]}, {"$inc": {"fails": 1}})
+            print("push error:", code, str(e)[:200], flush=True)
+        return False
+    except Exception as e:
+        print("push error:", str(e)[:200], flush=True)
+        return False
+
+def push_tick():
+    """Jinka time ho gaya unhe reminder bhejo. Kai workers ho to bhi har reminder ek hi baar jaata hai."""
+    col = push_col()
+    if col is None:
+        return 0
+    now, sent = int(time.time()), 0
+    for d in list(col.find({"next": {"$lte": now}}).limit(300)):
+        nxt = next_time(now, d.get("every", 120), d.get("from", 480), d.get("to", 1260), d.get("tz", 330))
+        # pehle "claim" karo (next aage badhao); jo worker claim kare wahi bheje
+        if not col.find_one_and_update({"_id": d["_id"], "next": d["next"]}, {"$set": {"next": nxt}}):
+            continue
+        if d.get("fails", 0) >= 20:
+            col.delete_one({"_id": d["_id"]})
+            continue
+        if d.get("done_day") == local_day(now, d.get("tz", 330)):
+            continue
+        late = now - d["next"] > 3 * 3600      # server so raha tha — purana reminder mat bhejo
+        if late:
+            continue
+        title, body = WATER_MSGS[(now // 3600) % len(WATER_MSGS)]
+        if send_push(d, title, body):
+            sent += 1
+    return sent
+
+def maybe_tick():
+    global _last_tick
+    if time.time() - _last_tick < 60 or not _tick_lock.acquire(blocking=False):
+        return
+    try:
+        _last_tick = time.time()
+        push_tick()
+    except Exception as e:
+        print("push tick error:", e, flush=True)
+    finally:
+        _tick_lock.release()
+
+def _push_worker():
+    while True:
+        time.sleep(90)
+        maybe_tick()
+
+@app.before_request
+def start_push_worker():
+    global _worker_started
+    if not _worker_started and MONGODB_URI:
+        _worker_started = True
+        threading.Thread(target=_push_worker, daemon=True).start()
+
+@app.get("/api/push/tick")
+def push_tick_route():
+    """cron-job.org ise bhi bula sakta hai (server ko jagaye rakhne ke saath reminder bhi chalenge)."""
+    maybe_tick()
+    return jsonify(ok=True)
+
 # local test ke liye: python app.py   (Render par gunicorn chalata hai)
 if __name__ == "__main__":
     app.run(host="0.0.0.0", port=int(os.environ.get("PORT", 10000)))
