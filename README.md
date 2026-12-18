@@ -1,2 +1,2 @@
 # fitnessdiet
-FitMentor - AI diet and gym mentor for Indian food
+RotiRatio - AI diet and gym mentor for Indian food

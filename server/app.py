@@ -1,4 +1,4 @@
-# FitMentor AI server (Python)
+# RotiRatio AI server (Python)
 # --------------------------------------------------------------
 # Kaam: website se sawaal lo -> AWS Bedrock (Claude) ko bhejo -> jawab wapas do.
 # AWS key sirf Render ke "Environment Variables" me rehti hai. Is file me KABHI mat likhna.
@@ -61,8 +61,8 @@ PAYWALL = bool(RZP_KEY_ID and RZP_KEY_SECRET)
 TRIAL_DAYS = int(os.environ.get("TRIAL_DAYS", "7"))
 # paise me (100 paise = 1 rupaya)
 PLANS = {
-    "month": {"amount": int(os.environ.get("PRICE_MONTH_PAISE", "9900")), "days": 30, "label": "FitMentor Pro · 1 month"},
-    "year": {"amount": int(os.environ.get("PRICE_YEAR_PAISE", "79900")), "days": 365, "label": "FitMentor Pro · 1 year"},
+    "month": {"amount": int(os.environ.get("PRICE_MONTH_PAISE", "9900")), "days": 30, "label": "RotiRatio Pro · 1 month"},
+    "year": {"amount": int(os.environ.get("PRICE_YEAR_PAISE", "79900")), "days": 365, "label": "RotiRatio Pro · 1 year"},
 }
 
 # ---------- 2. Kaunse Claude models try karne hain (pehla na chale to agla) ----------
@@ -112,7 +112,7 @@ MODEL_UNAVAILABLE = re.compile(
 )
 
 SYSTEM_PROMPT = (
-    "You are FitMentor, a friendly Indian diet and gym mentor. Reply in simple English. "
+    "You are RotiRatio, a friendly Indian diet and gym mentor. Reply in simple English. "
     "You are not a doctor: never diagnose, never prescribe medicine, and suggest seeing "
     "a doctor for medical problems. Never encourage extreme dieting. "
     "When asked for JSON, reply with JSON only."
@@ -151,7 +151,7 @@ def over_limit(ip):
 # ---------- 5. Simple pages ----------
 @app.get("/")
 def home():
-    return "FitMentor AI server is running."
+    return "RotiRatio AI server is running."
 
 @app.get("/health")
 def health():
@@ -432,7 +432,7 @@ def otp_hash(email, purpose, code):
 def send_mail(to, subject, html, text):
     r = requests.post("https://api.brevo.com/v3/smtp/email", timeout=15,
                       headers={"api-key": BREVO_API_KEY, "accept": "application/json"},
-                      json={"sender": {"name": "FitMentor", "email": MAIL_FROM}, "to": [{"email": to}],
+                      json={"sender": {"name": "RotiRatio", "email": MAIL_FROM}, "to": [{"email": to}],
                             "subject": subject, "htmlContent": html, "textContent": text})
     if not r.ok:
         print("Brevo error:", r.status_code, r.text[:300], flush=True)
@@ -478,13 +478,13 @@ def send_otp():
     otps_col().update_one({"email": email, "purpose": purpose}, {"$set": {
         "hash": otp_hash(email, purpose, code), "tries": 0, "sent": time.time(),
         "exp": datetime.datetime.utcnow() + datetime.timedelta(minutes=10)}}, upsert=True)
-    what = "create your FitMentor account" if purpose == "signup" else "reset your FitMentor password"
+    what = "create your RotiRatio account" if purpose == "signup" else "reset your RotiRatio password"
     try:
-        send_mail(email, f"{code} is your FitMentor code",
+        send_mail(email, f"{code} is your RotiRatio code",
                   f"<div style='font-family:Arial,sans-serif;font-size:15px'><p>Use this code to {what}:</p>"
                   f"<p style='font-size:30px;font-weight:bold;letter-spacing:6px'>{code}</p>"
                   f"<p>It works for 10 minutes. If you did not ask for it, you can ignore this email.</p></div>",
-                  f"Your FitMentor code is {code}. Use it to {what}. It works for 10 minutes.")
+                  f"Your RotiRatio code is {code}. Use it to {what}. It works for 10 minutes.")
     except Exception:
         return jsonify(error="Could not send the email. Please try again."), 502
     return jsonify(ok=True)

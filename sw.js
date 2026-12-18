@@ -1,4 +1,4 @@
-// FitMentor service worker: shows water reminders (web push). No offline caching.
+// RotiRatio service worker: shows water reminders (web push). No offline caching.
 self.addEventListener('install', () => self.skipWaiting());
 self.addEventListener('activate', e => e.waitUntil(self.clients.claim()));
 
